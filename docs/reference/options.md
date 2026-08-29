@@ -1,17 +1,17 @@
 # Options
 
-Shared by every binding — flat props in React/Vue, the action/primitive options object in Svelte/Solid, attributes + `options` on `<dnd-list>`, and the `createSortable`/`DndList` options in vanilla.
+Shared by every binding  flat props in React/Vue, the action/primitive options object in Svelte/Solid, attributes + `options` on `<dnd-list>`, and the `createSortable`/`DndList` options in vanilla.
 
 ## Behaviour
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `group` | `string \| DragGroupObject` | — | Cross-list group; see [Groups & Cloning](/guide/groups). Ungrouped lists are isolated. |
+| `group` | `string \| DragGroupObject` |  | Cross-list group; see [Groups & Cloning](/guide/groups). Ungrouped lists are isolated. |
 | `sort` | `boolean` | `true` | Allow reordering within this list. |
 | `disabled` | `boolean` | `false` | Disable all interactions. |
-| `draggable` | `string` | — | CSS selector items must match to be draggable. |
-| `handle` | `string` | — | Drag only starts on elements matching this selector inside an item. |
-| `filter` | `string` | — | Drag is blocked when the pointerdown target matches. |
+| `draggable` | `string` |  | CSS selector items must match to be draggable. |
+| `handle` | `string` |  | Drag only starts on elements matching this selector inside an item. |
+| `filter` | `string` |  | Drag is blocked when the pointerdown target matches. |
 | `preventOnFilter` | `boolean` | `true` | `preventDefault()` on filtered pointerdowns. |
 | `delay` | `number` | `0` | ms before a drag arms (long-press). |
 | `delayOnTouchOnly` | `boolean` | `true` | Apply `delay` only for touch pointers. |
@@ -20,7 +20,7 @@ Shared by every binding — flat props in React/Vue, the action/primitive option
 | `dragMaxItems` | `number` | `0` | Multi-drag batch cap (`0` = unlimited). |
 | `multiDrag` | `boolean` | `false` | Ctrl/Cmd/Shift-click selection + batch dragging. |
 | `keyboard` | `boolean` | `false` | Keyboard reordering + ARIA. |
-| `ariaLabel` | `string` | — | List name used in keyboard announcements. |
+| `ariaLabel` | `string` |  | List name used in keyboard announcements. |
 
 ## Hit-testing & layout
 
@@ -40,10 +40,10 @@ Shared by every binding — flat props in React/Vue, the action/primitive option
 | --- | --- | --- | --- |
 | `animation` | `number` | `200` | FLIP duration (ms); `0` disables. |
 | `easing` | `string` | `cubic-bezier(0.2, 0, 0, 1)` | Easing for FLIP and revert animations. |
-| `ghostFactory` | `(info) => HTMLElement` | — | Build a [custom drag preview](/guide/styling#custom-ghosts). |
-| `ghostClass` | `string` | — | Extra class on the source item while dragging. |
-| `chosenClass` | `string` | — | Class on the item from pointerdown to release. |
-| `dragClass` | `string` | — | Extra class on the floating ghost. |
+| `ghostFactory` | `(info) => HTMLElement` |  | Build a [custom drag preview](/guide/styling#custom-ghosts). |
+| `ghostClass` | `string` |  | Extra class on the source item while dragging. |
+| `chosenClass` | `string` |  | Class on the item from pointerdown to release. |
+| `dragClass` | `string` |  | Extra class on the floating ghost. |
 | `selectedClass` | `string` | `'dnd-selected'` | Class on multi-drag selected items. |
 
 ## Transfers & spill
@@ -72,4 +72,4 @@ Shared by every binding — flat props in React/Vue, the action/primitive option
 | Vue | `#item`/`#header`/`#footer` slots, `transitionName` | Rendering & transitions. |
 | Vanilla / element | `itemSelector` | Which direct children count as items (default: all). |
 
-Event callbacks (`onStart`, `onEnd`, …) are part of the same options object — see [Events](/reference/events).
+Event callbacks (`onStart`, `onEnd`, …) are part of the same options object  see [Events](/reference/events).

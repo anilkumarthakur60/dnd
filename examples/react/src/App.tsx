@@ -163,7 +163,7 @@ function HandleDemo() {
   const [list, setList] = useState<Item[]>([
     { id: nextId(), text: 'Drag me by the grip' },
     { id: nextId(), text: 'Text stays selectable' },
-    { id: nextId(), text: 'Locked — cannot move', locked: true },
+    { id: nextId(), text: 'Locked  cannot move', locked: true },
     { id: nextId(), text: 'Grips beat accidental drags' },
   ])
   return (
@@ -219,14 +219,14 @@ function MultiDemo() {
       />
       <p className="use">
         {count
-          ? `${count} selected — drag any one to move them together.`
+          ? `${count} selected  drag any one to move them together.`
           : 'Ctrl/Cmd-click a few files, then drag any selected one.'}
       </p>
     </>
   )
 }
 
-// 6 · Swap grid (headless hook — full control over per-tile colour)
+// 6 · Swap grid (headless hook  full control over per-tile colour)
 function SwapDemo() {
   const [tiles, setTiles] = useState(() =>
     [8, 32, 152, 190, 220, 260, 300, 340].map((h, i) => ({ id: i + 1, hue: h })),
@@ -460,7 +460,7 @@ function ApiDemo() {
       />
       <div className="log">
         {log.length === 0 ? (
-          <div className="empty">Drag items or press a button — events appear here…</div>
+          <div className="empty">Drag items or press a button  events appear here…</div>
         ) : (
           log.map((e, i) => (
             <div className="row" key={i}>
@@ -480,7 +480,7 @@ export default function App() {
         <span className="badge">React · &lt;Draggable&gt; + useDraggable</span>
         <h1>@anil-labs/dnd</h1>
         <p className="tag">
-          Every feature, one page. Each card is a self-contained example — find the one that matches
+          Every feature, one page. Each card is a self-contained example  find the one that matches
           your use case.
         </p>
         <nav className="toc">
@@ -575,7 +575,7 @@ export default function App() {
         title="Swap mode (grid)"
         desc={
           <>
-            <code>swap: true</code> exchanges two items instead of inserting — great for 2-D grids.
+            <code>swap: true</code> exchanges two items instead of inserting  great for 2-D grids.
           </>
         }
         use={
@@ -662,8 +662,8 @@ export default function App() {
         title="Programmatic API & live events"
         desc={
           <>
-            Drive the list from code — <code>move</code>, <code>insertAt</code>,{' '}
-            <code>removeAt</code> — and watch events fire.
+            Drive the list from code  <code>move</code>, <code>insertAt</code>,{' '}
+            <code>removeAt</code>  and watch events fire.
           </>
         }
         use={

@@ -45,13 +45,13 @@ export interface BeginDragOptions {
   ghostClass?: string
   dragClass?: string
   scrollConfig?: ScrollConfig
-  /** The pointer crossed the drag threshold — the drag is live. */
+  /** The pointer crossed the drag threshold  the drag is live. */
   onStart: (originalEvent: PointerEvent) => void
   /** The dragged block moved to a new list/index. */
   onMove: (info: MoveInfo) => void
   /** The drag finished (only fires if `onStart` fired). */
   onEnd: (info: EndInfo) => void
-  /** The press ended before the threshold was crossed — no drag happened. */
+  /** The press ended before the threshold was crossed  no drag happened. */
   onAbort: () => void
 }
 
@@ -182,7 +182,7 @@ function setPlaceholderClasses(els: HTMLElement[], on: boolean): void {
 
 /**
  * Keep the "you are here" placeholder styling on whichever elements currently
- * render the dragged block — they change identity when the block crosses lists.
+ * render the dragged block  they change identity when the block crosses lists.
  */
 function refreshPlaceholder(): void {
   if (!active || !active.thresholdCrossed) return
@@ -432,7 +432,7 @@ function onPointerMove(e: PointerEvent): void {
 
   if (!candidate) {
     // Pointer is outside every list. Pull the block out of whatever list is
-    // showing it — always for foreign lists; for the source list only when a
+    // showing it  always for foreign lists; for the source list only when a
     // spill behaviour is configured (otherwise it just keeps its last slot).
     const spillConfigured = active.revertOnSpill || active.removeOnSpill
     if (active.currentList && (active.currentList !== active.source || spillConfigured)) {

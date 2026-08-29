@@ -2,7 +2,7 @@
 
 ## FLIP reordering
 
-Every reorder — pointer, keyboard or programmatic during a drag — is animated with the FLIP technique: the engine snapshots item positions, your framework re-renders, and each moved element animates from its old position via the Web Animations API.
+Every reorder  pointer, keyboard or programmatic during a drag  is animated with the FLIP technique: the engine snapshots item positions, your framework re-renders, and each moved element animates from its old position via the Web Animations API.
 
 ```ts
 {
@@ -11,7 +11,7 @@ Every reorder — pointer, keyboard or programmatic during a drag — is animate
 }
 ```
 
-There is nothing to configure per framework — the engine waits for your binding's render cycle (`nextTick`, `flushSync`, `tick()`…) before playing the animation.
+There is nothing to configure per framework  the engine waits for your binding's render cycle (`nextTick`, `flushSync`, `tick()`…) before playing the animation.
 
 ## The ghost
 
@@ -31,7 +31,7 @@ The item left behind gets `dnd-placeholder` (dimmed) plus your `ghostClass`.
 
 ## Entrance / exit transitions
 
-Adding and removing items is your framework's job — combine the engine with its transition primitives. Vue's `<Draggable>` has it built in:
+Adding and removing items is your framework's job  combine the engine with its transition primitives. Vue's `<Draggable>` has it built in:
 
 ```vue
 <Draggable v-model="items" transition-name="list" item-key="id">…</Draggable>

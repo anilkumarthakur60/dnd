@@ -29,7 +29,7 @@ unless you prefer to remain anonymous.
 ## Scope
 
 This is a client-side UI library with **zero runtime dependencies**. It never
-parses or renders strings as HTML — items are rendered by *your* framework
+parses or renders strings as HTML  items are rendered by *your* framework
 code, and the default drag ghost clones existing DOM. Anything a
 `ghostFactory` or `clone` callback builds is application code and an
 application-level concern rather than a library vulnerability.

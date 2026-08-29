@@ -1,6 +1,6 @@
 # @anil-labs/dnd-svelte
 
-Svelte bindings for [`@anil-labs/dnd-core`](https://www.npmjs.com/package/@anil-labs/dnd-core) — zero-dependency drag & drop with groups, clone, multi-drag, swap and keyboard a11y. Works with Svelte 4 and 5.
+Svelte bindings for [`@anil-labs/dnd-core`](https://www.npmjs.com/package/@anil-labs/dnd-core)  zero-dependency drag & drop with groups, clone, multi-drag, swap and keyboard a11y. Works with Svelte 4 and 5.
 
 ```svelte
 <script>

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "0.0.0",
-  "description": "Monorepo for @anil-labs/dnd — zero-dependency drag & drop (sortable lists, groups, multi-drag, keyboard a11y) with React, Vue, Svelte, Solid and Web Component bindings",
+  "description": "Monorepo for @anil-labs/dnd  zero-dependency drag & drop (sortable lists, groups, multi-drag, keyboard a11y) with React, Vue, Svelte, Solid and Web Component bindings",
   "scripts": {
     "build": "pnpm --filter \"./packages/*\" -r build",
     "dev": "pnpm --filter \"./packages/*\" -r --parallel dev",

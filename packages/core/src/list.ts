@@ -102,7 +102,7 @@ export class DndList<T = unknown> {
   private opts: Resolved<T>
   private readonly adapter: ListAdapter<T>
   private entry: RegisteredList
-  /** Ungrouped lists stay isolated — each gets its own private group name. */
+  /** Ungrouped lists stay isolated  each gets its own private group name. */
   private readonly fallbackGroup = `__dnd-list-${++listUid}`
   private selection = new Set<number>()
   private kbIndex: number | null = null
@@ -319,7 +319,7 @@ export class DndList<T = unknown> {
     if (!this.insideHandle(e.target, found.el)) return
 
     if (this.opts.multiDrag && (e.ctrlKey || e.metaKey || e.shiftKey)) {
-      // Modifier presses toggle selection (handled on click) — never drag.
+      // Modifier presses toggle selection (handled on click)  never drag.
       return
     }
     if (this.opts.multiDrag && !this.selection.has(found.index)) {

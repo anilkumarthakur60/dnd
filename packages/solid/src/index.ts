@@ -23,7 +23,7 @@ export interface CreateDraggableResult<T = unknown> {
 }
 
 /**
- * Solid primitive — you render the list, the engine handles the drags.
+ * Solid primitive  you render the list, the engine handles the drags.
  *
  * ```tsx
  * import { createSignal, For } from 'solid-js'

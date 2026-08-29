@@ -13,25 +13,25 @@ const card = (text: string): HTMLLIElement => {
   return li
 }
 
-// 3 · Clone — palette copies out (group object + sort:false need the property API)
+// 3 · Clone  palette copies out (group object + sort:false need the property API)
 list('clone-palette').options = {
   group: { name: 'blocks', pull: 'clone', put: false },
   sort: false,
   animation: 200,
 }
 
-// 4 · Handle & filter — the `draggable` option can't be an attribute (reserved), so use options
+// 4 · Handle & filter  the `draggable` option can't be an attribute (reserved), so use options
 list('handle-list').options = { draggable: ':not(.locked)' }
 
 // 5 · Multi-drag status
 el('multi-list').addEventListener('dnd-select', (event) => {
   const { indices } = (event as CustomEvent<{ indices: number[] }>).detail
   el('multi-status').textContent = indices.length
-    ? `${indices.length} selected — drag any one to move them together.`
+    ? `${indices.length} selected  drag any one to move them together.`
     : 'Ctrl/Cmd-click a few files, then drag any selected one.'
 })
 
-// 6 · Swap grid — inject tiles (the MutationObserver re-indexes them)
+// 6 · Swap grid  inject tiles (the MutationObserver re-indexes them)
 const grid = el('swap-grid')
 ;[8, 32, 152, 190, 220, 260, 300, 340].forEach((h, i) => {
   const tile = document.createElement('div')
@@ -86,7 +86,7 @@ let tree: TreeItem[] = [
   leaf('package.json'),
 ]
 
-// Every level — including nested ones — shares the same `group`, so the
+// Every level  including nested ones  shares the same `group`, so the
 // engine (not this demo) handles cross-branch moves and cycle prevention.
 const treeList = (items: TreeItem[]): DndListElement => {
   const listEl = document.createElement('dnd-list') as DndListElement
@@ -112,7 +112,7 @@ const treeNode = (item: TreeItem): HTMLLIElement => {
   return li
 }
 
-// Walk the live DOM back into plain data — the inverse of treeList/treeNode.
+// Walk the live DOM back into plain data  the inverse of treeList/treeNode.
 const readTree = (listEl: Element): TreeItem[] =>
   Array.from(listEl.children).map((child) => {
     const li = child as HTMLLIElement
@@ -143,7 +143,7 @@ treeRoot.addEventListener('dnd-change', () => {
   tree = readTree(treeRoot)
   updateEmptyMarkers(treeRoot)
   const total = countNodes(tree)
-  treeStatus.textContent = `Synced — ${total} node${total === 1 ? '' : 's'} across ${tree.length} top-level branch${tree.length === 1 ? '' : 'es'}.`
+  treeStatus.textContent = `Synced  ${total} node${total === 1 ? '' : 's'} across ${tree.length} top-level branch${tree.length === 1 ? '' : 'es'}.`
 })
 
 // 11 · Programmatic API & live events
@@ -158,7 +158,7 @@ const logLine = (kind: string, detail: string): void => {
   log.prepend(row)
   while (log.childElementCount > 30) log.lastElementChild?.remove()
 }
-log.innerHTML = '<div class="empty">Drag items or press a button — events appear here…</div>'
+log.innerHTML = '<div class="empty">Drag items or press a button  events appear here…</div>'
 
 apiEl.addEventListener('dnd-update', (event) => {
   const { oldIndex, newIndex } = (event as CustomEvent<{ oldIndex: number; newIndex: number }>)

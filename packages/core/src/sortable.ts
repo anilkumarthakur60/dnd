@@ -24,7 +24,7 @@ export interface Sortable {
 
 /**
  * Vanilla-DOM sortable: the container's element children are the items and
- * the engine reorders them in place — no framework required.
+ * the engine reorders them in place  no framework required.
  *
  * ```ts
  * import { createSortable } from '@anil-labs/dnd-core'

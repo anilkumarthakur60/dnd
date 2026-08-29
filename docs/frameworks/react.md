@@ -8,7 +8,7 @@ Requires React 18+ (the binding uses `flushSync` to keep FLIP animations in step
 
 ## `<Draggable>`
 
-A controlled component — you own the array, it renders and reorders it:
+A controlled component  you own the array, it renders and reorders it:
 
 ```tsx
 import { useState } from 'react'
@@ -51,7 +51,7 @@ Everything from the [options reference](/reference/options) (as flat props), plu
 | `items` | `T[]` | The list (controlled, required). |
 | `onItemsChange` | `(items: T[]) => void` | Receives the next array on every change (required). |
 | `renderItem` | `(ctx) => ReactNode` | Renders one item; `ctx` is `{ item, index, selected, keyboardActive }`. |
-| `itemKey` | `keyof T \| (item, i) => string \| number` | Stable key per item — strongly recommended. |
+| `itemKey` | `keyof T \| (item, i) => string \| number` | Stable key per item  strongly recommended. |
 | `tag` / `itemTag` | `string` | Container / item wrapper tags (`'div'` default). |
 | `className` / `itemClassName` | `string` | Extra classes on container / item wrappers. |
 | `header` / `footer` | `ReactNode` | Static, non-draggable content around the items. |
@@ -101,5 +101,5 @@ function List() {
 `itemProps(i)` supplies `data-dnd-index`, the state classes and the a11y attributes. The result also exposes `selection`, `keyboardIndex` and the programmatic methods.
 
 ::: tip StrictMode
-Mount/unmount is idempotent — the binding is StrictMode-safe.
+Mount/unmount is idempotent  the binding is StrictMode-safe.
 :::

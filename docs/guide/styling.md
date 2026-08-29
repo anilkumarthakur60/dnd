@@ -2,7 +2,7 @@
 
 ## The stylesheet
 
-`@anil-labs/dnd-core/styles.css` is intentionally tiny — structural rules only:
+`@anil-labs/dnd-core/styles.css` is intentionally tiny  structural rules only:
 
 | Class | Applied to | Purpose |
 | --- | --- | --- |

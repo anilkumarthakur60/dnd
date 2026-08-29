@@ -7,7 +7,7 @@ export * from '@anil-labs/dnd-core'
 export interface DraggableActionOptions<T = unknown> extends DndListOptions<T> {
   /** The array backing the list (must match the rendered `{#each}`). */
   items: T[]
-  /** Called with the next array on every change — reassign your state here. */
+  /** Called with the next array on every change  reassign your state here. */
   onItemsChange: (items: T[]) => void
 }
 
@@ -17,7 +17,7 @@ export interface DraggableActionReturn<T = unknown> {
 }
 
 /**
- * Svelte action — you render the list, the engine handles the drags. Items
+ * Svelte action  you render the list, the engine handles the drags. Items
  * must be keyed direct children carrying `data-dnd-index` and the `dnd-item`
  * class:
  *
@@ -36,7 +36,7 @@ export interface DraggableActionReturn<T = unknown> {
  * </ul>
  * ```
  *
- * Works with Svelte 4 stores and Svelte 5 runes alike — the action only needs
+ * Works with Svelte 4 stores and Svelte 5 runes alike  the action only needs
  * `items` plus a callback that reassigns them.
  */
 export function draggable<T>(

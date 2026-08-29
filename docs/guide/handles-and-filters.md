@@ -35,7 +35,7 @@ By default every indexed child is draggable. Restrict with a selector items must
 { draggable: ':not(.locked)' }
 ```
 
-Items failing the selector still render — they just can't be picked up (drops can still land around them).
+Items failing the selector still render  they just can't be picked up (drops can still land around them).
 
 ## Touch delay (long-press to drag)
 
@@ -44,7 +44,7 @@ Instant drags fight scrolling on touch screens. A delay turns the gesture into l
 ```ts
 {
   delay: 200,               // ms before the drag arms
-  delayOnTouchOnly: true,   // default — mouse/pen drags stay instant
+  delayOnTouchOnly: true,   // default  mouse/pen drags stay instant
   touchStartThreshold: 6,   // px of drift allowed during the delay
 }
 ```
@@ -57,4 +57,4 @@ With no delay, a drag begins once the pointer travels `dragThreshold` px (defaul
 
 ## Disabling
 
-`disabled: true` switches off every interaction on the list — pointer, keyboard and selection — while leaving your rendering untouched.
+`disabled: true` switches off every interaction on the list  pointer, keyboard and selection  while leaving your rendering untouched.

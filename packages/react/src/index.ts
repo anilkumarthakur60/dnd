@@ -36,11 +36,11 @@ export interface DraggableHandle<T = unknown> {
 export interface DraggableProps<T = unknown> extends DndListOptions<T> {
   /** The list of items (controlled). */
   items: T[]
-  /** Called with the next array on every change — set your state here. */
+  /** Called with the next array on every change  set your state here. */
   onItemsChange: (items: T[]) => void
   /** Render one item. */
   renderItem: (context: DraggableRenderContext<T>) => ReactNode
-  /** Stable key per item — strongly recommended. */
+  /** Stable key per item  strongly recommended. */
   itemKey?: ItemKey<T>
   /** Container tag. @default 'div' */
   tag?: string
@@ -248,7 +248,7 @@ export interface UseDraggableResult<T = unknown> {
 }
 
 /**
- * Headless hook — you render the list, the engine handles the drags.
+ * Headless hook  you render the list, the engine handles the drags.
  *
  * ```tsx
  * const dnd = useDraggable(items, setItems, { animation: 200 })

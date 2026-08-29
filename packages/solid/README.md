@@ -1,6 +1,6 @@
 # @anil-labs/dnd-solid
 
-SolidJS bindings for [`@anil-labs/dnd-core`](https://www.npmjs.com/package/@anil-labs/dnd-core) — zero-dependency drag & drop with groups, clone, multi-drag, swap and keyboard a11y.
+SolidJS bindings for [`@anil-labs/dnd-core`](https://www.npmjs.com/package/@anil-labs/dnd-core)  zero-dependency drag & drop with groups, clone, multi-drag, swap and keyboard a11y.
 
 ```tsx
 import { createSignal, For } from 'solid-js'

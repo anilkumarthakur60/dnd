@@ -41,7 +41,7 @@ function drag(h: Harness, index: number, points: Array<[number, number]>, drop =
   }
 }
 
-describe('DndList — pointer dragging', () => {
+describe('DndList  pointer dragging', () => {
   it('reorders within a list and reports events', () => {
     const changes: ChangePayload<string>[] = []
     let end: DragEndEvent<string> | null = null
@@ -219,7 +219,7 @@ describe('DndList — pointer dragging', () => {
   })
 })
 
-describe('DndList — keyboard reordering', () => {
+describe('DndList  keyboard reordering', () => {
   it('grabs with Space, moves with arrows, drops with Space', () => {
     const kbMoves: Array<{ oldIndex: number; newIndex: number }> = []
     const h = track(
@@ -256,7 +256,7 @@ describe('DndList — keyboard reordering', () => {
   })
 })
 
-describe('DndList — selection & programmatic API', () => {
+describe('DndList  selection & programmatic API', () => {
   it('select / getSelection / clearSelection round-trip', () => {
     const events: SelectionChangeEvent<string>[] = []
     const h = track(

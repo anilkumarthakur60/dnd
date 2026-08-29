@@ -6,7 +6,7 @@ npm install @anil-labs/dnd
 
 ## `<Draggable>`
 
-`v-model` in, reordered array out — your array is never mutated in place:
+`v-model` in, reordered array out  your array is never mutated in place:
 
 ```vue
 <script setup lang="ts">
@@ -45,19 +45,19 @@ Everything from the [options reference](/reference/options) as props, plus:
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `modelValue` | `T[]` | The list — use `v-model` (required). |
-| `itemKey` | `keyof T \| (item, i) => string \| number` | Stable key per item — strongly recommended. |
+| `modelValue` | `T[]` | The list  use `v-model` (required). |
+| `itemKey` | `keyof T \| (item, i) => string \| number` | Stable key per item  strongly recommended. |
 | `tag` / `itemTag` | `string` | Container / item wrapper tags (`'div'` default). |
 | `transitionName` | `string` | Renders the container as `<TransitionGroup :name>` for enter/leave animations (header/footer disabled in this mode). |
 
 ### Slots
 
-- `#item="{ element, item, index, selected }"` — renders each item (`element` and `item` are the same value; `element` matches the classic vue-dnd/vuedraggable name).
-- `#header` / `#footer` — static, non-draggable content around the items.
+- `#item="{ element, item, index, selected }"`  renders each item (`element` and `item` are the same value; `element` matches the classic vue-dnd/vuedraggable name).
+- `#header` / `#footer`  static, non-draggable content around the items.
 
 ### Events
 
-`update:modelValue`, `start`, `end`, `add`, `remove`, `update`, `change`, `move`, `choose`, `unchoose`, `selection-change`, `keyboard-move` — payloads in the [events reference](/reference/events).
+`update:modelValue`, `start`, `end`, `add`, `remove`, `update`, `change`, `move`, `choose`, `unchoose`, `selection-change`, `keyboard-move`  payloads in the [events reference](/reference/events).
 
 ### Template ref
 
@@ -101,7 +101,7 @@ const { containerRef, selection, keyboardIndex } = useDraggable(items, () => ({
 </template>
 ```
 
-The options getter is reactive — return different options and the engine updates live.
+The options getter is reactive  return different options and the engine updates live.
 
 ## Global registration
 

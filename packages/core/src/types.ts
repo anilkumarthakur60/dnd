@@ -1,4 +1,4 @@
-/** Resolve a stable key for an item — a property name or a getter function. */
+/** Resolve a stable key for an item  a property name or a getter function. */
 export type ItemKey<T> = keyof T | ((item: T, index: number) => string | number)
 
 /** Passed to `pull`/`put` functions when a cross-list transfer is evaluated. */
@@ -103,7 +103,7 @@ export interface UpdateEvent<T = unknown> {
   newIndex: number
 }
 
-/** Union payload for `onChange` — exactly one property is set per call. */
+/** Union payload for `onChange`  exactly one property is set per call. */
 export interface ChangePayload<T = unknown> {
   added?: { item: T; newIndex: number }
   removed?: { item: T; oldIndex: number }
@@ -129,7 +129,7 @@ export interface KeyboardMoveEvent<T = unknown> {
 export interface DndListCallbacks<T = unknown> {
   /** A drag actually started (pointer crossed the drag threshold). */
   onStart?: (event: DragStartEvent<T>) => void
-  /** The drag finished — dropped, cancelled or spilled. */
+  /** The drag finished  dropped, cancelled or spilled. */
   onEnd?: (event: DragEndEvent<T>) => void
   /** Fires while dragging, on every index or list change. */
   onMove?: (event: DragMoveEvent<T>) => void
@@ -176,9 +176,9 @@ export interface DndListOptions<T = unknown> extends DndListCallbacks<T> {
    * @default 'cubic-bezier(0.2, 0, 0, 1)'
    */
   easing?: string
-  /** CSS selector — drag only starts on elements matching this within an item. */
+  /** CSS selector  drag only starts on elements matching this within an item. */
   handle?: string
-  /** CSS selector — drag is blocked when the pointerdown target matches. */
+  /** CSS selector  drag is blocked when the pointerdown target matches. */
   filter?: string
   /**
    * Call `preventDefault` on pointerdowns matching `filter`.
@@ -234,7 +234,7 @@ export interface DndListOptions<T = unknown> extends DndListCallbacks<T> {
    */
   swap?: boolean
   /**
-   * 0..1 — how much overlap triggers a reorder/swap.
+   * 0..1  how much overlap triggers a reorder/swap.
    * @default 1
    */
   swapThreshold?: number
@@ -296,8 +296,8 @@ export interface DndListOptions<T = unknown> extends DndListCallbacks<T> {
    */
   multiDrag?: boolean
   /**
-   * Enable keyboard reordering — Space/Enter to grab and drop, arrows to move,
-   * Escape to cancel — with `aria-live` announcements.
+   * Enable keyboard reordering  Space/Enter to grab and drop, arrows to move,
+   * Escape to cancel  with `aria-live` announcements.
    * @default false
    */
   keyboard?: boolean
@@ -325,7 +325,7 @@ export interface ListAdapter<T = unknown> {
    */
   apply(change: ListChange<T>): void
   /**
-   * Invoke `fn` once the DOM reflects every change applied so far — e.g.
+   * Invoke `fn` once the DOM reflects every change applied so far  e.g.
    * `nextTick` in Vue, `tick()` in Svelte, or synchronously after `flushSync`
    * in React. Used to time FLIP animations and focus management.
    */

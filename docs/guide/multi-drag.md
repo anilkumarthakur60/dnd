@@ -17,7 +17,7 @@ Enable `multiDrag` to let users select several items and drag them as one batch:
 ## Interactions
 
 - **Ctrl/Cmd/Shift-click** toggles an item in and out of the selection.
-- **Dragging any selected item** moves the whole selection as a contiguous block — scattered selections fold together around the first selected item when the drag starts.
+- **Dragging any selected item** moves the whole selection as a contiguous block  scattered selections fold together around the first selected item when the drag starts.
 - The default ghost shows a **count badge** with the batch size.
 - The selection **clears automatically** after the drop.
 - A plain pointerdown on an unselected item clears the selection first.
@@ -38,7 +38,7 @@ list.getSelection()    // -> number[]
 list.clearSelection()
 ```
 
-Available on the `DndList` instance — via `ref` (React), template ref (Vue), `dnd.select(…)` (Solid), or `sortable.list` (vanilla / Web Component).
+Available on the `DndList` instance  via `ref` (React), template ref (Vue), `dnd.select(…)` (Solid), or `sortable.list` (vanilla / Web Component).
 
 ## Limits
 

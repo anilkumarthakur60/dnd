@@ -50,7 +50,7 @@ const cloneFn = (item: Item): Item => ({ ...item, id: nextId() })
 const handleList = ref<Item[]>([
   { id: nextId(), text: 'Drag me by the grip' },
   { id: nextId(), text: 'Text stays selectable' },
-  { id: nextId(), text: 'Locked — cannot move', locked: true },
+  { id: nextId(), text: 'Locked  cannot move', locked: true },
   { id: nextId(), text: 'Grips beat accidental drags' },
 ])
 
@@ -134,7 +134,7 @@ const shuffle = () => {
       <span class="badge">Vue 3 · &lt;Draggable&gt;</span>
       <h1>@anil-labs/dnd</h1>
       <p class="tag">
-        Every feature, one page. Each card is a self-contained example — find the one that matches
+        Every feature, one page. Each card is a self-contained example  find the one that matches
         your use case.
       </p>
       <nav class="toc">
@@ -338,7 +338,7 @@ const shuffle = () => {
         <p class="use">
           {{
             selectedCount
-              ? `${selectedCount} selected — drag any one to move them together.`
+              ? `${selectedCount} selected  drag any one to move them together.`
               : 'Ctrl/Cmd-click a few files, then drag any selected one.'
           }}
         </p>
@@ -350,7 +350,7 @@ const shuffle = () => {
       <div class="section-head">
         <h2><span class="n">06</span> Swap mode (grid)</h2>
         <p class="desc">
-          <code>swap: true</code> exchanges two items instead of inserting — great for 2-D grids.
+          <code>swap: true</code> exchanges two items instead of inserting  great for 2-D grids.
         </p>
         <p class="use"><b>Use it for</b> dashboards, galleries, tile boards.</p>
       </div>
@@ -476,8 +476,8 @@ const shuffle = () => {
       <div class="section-head">
         <h2><span class="n">11</span> Programmatic API &amp; live events</h2>
         <p class="desc">
-          Drive the list from code — <code>move</code>, <code>insertAt</code>,
-          <code>removeAt</code> — and watch events fire.
+          Drive the list from code  <code>move</code>, <code>insertAt</code>,
+          <code>removeAt</code>  and watch events fire.
         </p>
         <p class="use"><b>Use it for</b> "add row" buttons, undo/redo, server sync.</p>
       </div>
@@ -510,7 +510,7 @@ const shuffle = () => {
         </Draggable>
         <div class="log">
           <div v-if="log.length === 0" class="empty">
-            Drag items or press a button — events appear here…
+            Drag items or press a button  events appear here…
           </div>
           <div v-for="(e, i) in log" :key="i" class="row">
             <span class="k">{{ e.k }}</span> {{ e.d }}

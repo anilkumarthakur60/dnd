@@ -15,12 +15,12 @@ const card = (text: string): HTMLLIElement => {
 // 1 · Basic sorting
 createSortable($('basic-list'), { animation: 200 })
 
-// 2 · Groups — three lists sharing one group
+// 2 · Groups  three lists sharing one group
 for (const id of ['kanban-backlog', 'kanban-doing', 'kanban-done']) {
   createSortable($(id), { group: 'kanban', animation: 200, emptyInsertThreshold: 12 })
 }
 
-// 3 · Clone — palette copies out, canvas receives
+// 3 · Clone  palette copies out, canvas receives
 createSortable($('clone-palette'), {
   group: { name: 'blocks', pull: 'clone', put: false },
   sort: false,
@@ -28,7 +28,7 @@ createSortable($('clone-palette'), {
 })
 createSortable($('clone-canvas'), { group: 'blocks', animation: 200, emptyInsertThreshold: 16 })
 
-// 4 · Handle & filter — grip-only drags, locked rows excluded
+// 4 · Handle & filter  grip-only drags, locked rows excluded
 createSortable($('handle-list'), {
   handle: '.grip',
   draggable: ':not(.locked)',
@@ -42,7 +42,7 @@ createSortable($('multi-list'), {
   animation: 200,
   onSelectionChange: ({ indices }) => {
     multiStatus.textContent = indices.length
-      ? `${indices.length} selected — drag any one to move them together.`
+      ? `${indices.length} selected  drag any one to move them together.`
       : 'Ctrl/Cmd-click a few files, then drag any selected one.'
   },
 })
@@ -129,7 +129,7 @@ function updateTreeEmptyMarkers(): void {
     .forEach((ul) => ul.classList.toggle('tree-list--empty', ul.children.length === 0))
 }
 
-// Every level — however deep — is its own `createSortable` instance sharing
+// Every level  however deep  is its own `createSortable` instance sharing
 // the same `group`, so items drag freely between branches and depths. The
 // engine itself refuses to drop a branch inside its own descendants and
 // picks the deepest list under the pointer, so no manual guard is needed.
@@ -144,7 +144,7 @@ function buildTreeList(items: TreeItem[]): HTMLUListElement {
     onEnd: ({ item, cancelled }) => {
       if (cancelled) return
       const label = item.querySelector('.tree-label')?.textContent ?? 'item'
-      treeStatus.textContent = `Moved "${label}" — its whole branch moved with it.`
+      treeStatus.textContent = `Moved "${label}"  its whole branch moved with it.`
       updateTreeEmptyMarkers()
     },
   })
@@ -186,7 +186,7 @@ const logLine = (kind: string, detail: string): void => {
   log.prepend(row)
   while (log.childElementCount > 30) log.lastElementChild?.remove()
 }
-log.innerHTML = '<div class="empty">Drag items or press a button — events appear here…</div>'
+log.innerHTML = '<div class="empty">Drag items or press a button  events appear here…</div>'
 
 const apiSortable = createSortable(apiList, {
   animation: 200,

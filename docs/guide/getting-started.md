@@ -38,7 +38,7 @@ Then import the stylesheet once (the Web Component injects it automatically):
 import '@anil-labs/dnd-core/styles.css'
 ```
 
-It only contains structural styles — cursors, `touch-action`, the placeholder/ghost/selection classes. Your items keep their own look.
+It only contains structural styles  cursors, `touch-action`, the placeholder/ghost/selection classes. Your items keep their own look.
 
 ## Quick start
 
@@ -161,7 +161,7 @@ Give lists the same `group` and items drag freely between them:
 <Draggable v-model="done" group="tasks" item-key="id">…</Draggable>
 ```
 
-Lists **without** a group are isolated — they only sort within themselves. See [Groups & Cloning](/guide/groups) for `pull`/`put` rules and clone mode.
+Lists **without** a group are isolated  they only sort within themselves. See [Groups & Cloning](/guide/groups) for `pull`/`put` rules and clone mode.
 
 ## Next steps
 

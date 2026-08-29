@@ -1,6 +1,6 @@
 # API
 
-## `createSortable(el, options?)` — vanilla
+## `createSortable(el, options?)`  vanilla
 
 Makes a container's element children sortable in place.
 
@@ -20,7 +20,7 @@ Returns a `Sortable`:
 | `setOptions(options)` | Replace the options. |
 | `destroy()` | Remove listeners, observers and registry entries. |
 
-Extra option: `itemSelector` — which direct children count as items (default: all element children).
+Extra option: `itemSelector`  which direct children count as items (default: all element children).
 
 ## `DndList` {#dndlist}
 
@@ -56,7 +56,7 @@ type ListChange<T> =
   | { type: 'remove'; index: number }
 ```
 
-- `apply` must update `getItems()` **synchronously** — the engine batches several changes in one gesture.
+- `apply` must update `getItems()` **synchronously**  the engine batches several changes in one gesture.
 - `afterRender` times FLIP animation and focus: `nextTick` (Vue), `tick()` (Svelte), a plain `fn()` after `flushSync` (React) or for synchronous renderers (Solid, vanilla DOM).
 
 The rendered items must be direct children of the container carrying `data-dnd-index` equal to their array position.
@@ -71,14 +71,14 @@ The rendered items must be direct children of the container carrying `data-dnd-i
 | `removeAt(index)` | Remove; returns the item. |
 | `select(indices)` / `clearSelection()` / `getSelection()` | Multi-drag selection. |
 | `isSelected(index)` | Selection check. |
-| `keyboardIndex` | Getter — index held via keyboard, or `null`. |
+| `keyboardIndex` | Getter  index held via keyboard, or `null`. |
 | `destroy()` | Unregister and remove listeners. |
 
 ## Utilities
 
 | Export | Description |
 | --- | --- |
-| `applyListChange(items, change)` | Pure helper — new array with one `ListChange` applied. |
+| `applyListChange(items, change)` | Pure helper  new array with one `ListChange` applied. |
 | `isDragging()` | `true` while any pointer drag is live (global). |
 | `normalizeGroup(group)` | Expand a `DragGroup` to its object form. |
 | `captureRects(els)` / `playFlip(snapshot, ms, easing?)` | The FLIP primitives, exported for custom animations. |

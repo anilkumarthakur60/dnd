@@ -1,6 +1,6 @@
 # @anil-labs/dnd-core
 
-Zero-dependency drag & drop engine — sortable lists, cross-list groups, clone, multi-drag, swap mode, keyboard a11y, FLIP animation and autoscroll, built on Pointer Events.
+Zero-dependency drag & drop engine  sortable lists, cross-list groups, clone, multi-drag, swap mode, keyboard a11y, FLIP animation and autoscroll, built on Pointer Events.
 
 ```ts
 import { createSortable } from '@anil-labs/dnd-core'

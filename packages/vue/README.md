@@ -1,6 +1,6 @@
 # @anil-labs/dnd
 
-Vue 3 bindings for [`@anil-labs/dnd-core`](https://www.npmjs.com/package/@anil-labs/dnd-core) — zero-dependency drag & drop with groups, clone, multi-drag, swap and keyboard a11y.
+Vue 3 bindings for [`@anil-labs/dnd-core`](https://www.npmjs.com/package/@anil-labs/dnd-core)  zero-dependency drag & drop with groups, clone, multi-drag, swap and keyboard a11y.
 
 ```vue
 <script setup>

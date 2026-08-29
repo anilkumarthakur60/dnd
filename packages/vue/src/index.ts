@@ -72,7 +72,7 @@ export interface DraggableProps<T = unknown> {
   tag?: string
   /** Tag for each item wrapper. @default 'div' */
   itemTag?: string
-  /** Stable key per item — strongly recommended. */
+  /** Stable key per item  strongly recommended. */
   itemKey?: ItemKey<T>
   clone?: CloneFn<T>
   ghostClass?: string
@@ -268,7 +268,7 @@ const DraggableImpl = defineComponent({
       if (containerEl.value) createList(containerEl.value)
     })
 
-    // The rendered root changes when `transitionName` toggles — rebind then.
+    // The rendered root changes when `transitionName` toggles  rebind then.
     watch(containerEl, (el, prev) => {
       if (el && el !== prev && list) createList(el)
     })
@@ -394,7 +394,7 @@ const DraggableImpl = defineComponent({
 
 /**
  * Sortable list component. Renders `modelValue` via the `#item` slot and emits
- * every change through `v-model` — your array is never mutated in place.
+ * every change through `v-model`  your array is never mutated in place.
  *
  * ```vue
  * <Draggable v-model="items" item-key="id" :animation="200" group="tasks">
@@ -431,7 +431,7 @@ export interface UseDraggableReturn<T = unknown> {
 }
 
 /**
- * Headless composable — you render the list, the engine handles the drags.
+ * Headless composable  you render the list, the engine handles the drags.
  * Items must be direct children of the container carrying `data-dnd-index`
  * (and ideally the `dnd-item` class):
  *

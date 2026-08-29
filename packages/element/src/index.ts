@@ -30,7 +30,7 @@ function strAttr(value: string | null): string | undefined {
 }
 
 /**
- * `<dnd-list>` custom element — its element children are the sortable items,
+ * `<dnd-list>` custom element  its element children are the sortable items,
  * reordered in place by the engine.
  *
  * ```html

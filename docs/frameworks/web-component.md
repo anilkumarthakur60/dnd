@@ -4,7 +4,7 @@
 npm install @anil-labs/dnd-element
 ```
 
-`<dnd-list>` turns its element children into a sortable list — in plain HTML or inside any framework. Styles are injected automatically.
+`<dnd-list>` turns its element children into a sortable list  in plain HTML or inside any framework. Styles are injected automatically.
 
 ```html
 <script type="module">
@@ -38,7 +38,7 @@ Common options map to kebab-case attributes:
 
 `group`, `animation`, `easing`, `handle`, `filter`, `item-selector`, `disabled`, `sort`, `swap`, `swap-threshold`, `invert-swap`, `axis`, `direction`, `delay`, `delay-on-touch-only`, `touch-start-threshold`, `ghost-class`, `chosen-class`, `drag-class`, `selected-class`, `empty-insert-threshold`, `drag-max-items`, `rtl`, `multi-drag`, `keyboard`, `list-label`.
 
-Boolean attributes: present = `true`, `="false"` = `false`. Attributes react live — change one and the engine updates.
+Boolean attributes: present = `true`, `="false"` = `false`. Attributes react live  change one and the engine updates.
 
 ```html
 <dnd-list keyboard multi-drag list-label="Files" handle=".grip">…</dnd-list>
@@ -46,7 +46,7 @@ Boolean attributes: present = `true`, `="false"` = `false`. Attributes react liv
 
 ## The `options` property
 
-Anything beyond attributes — functions, group objects, callbacks — goes through the property:
+Anything beyond attributes  functions, group objects, callbacks  goes through the property:
 
 ```js
 const list = document.querySelector('dnd-list')
@@ -81,7 +81,7 @@ list.addEventListener('dnd-end', (e) => {
 ```js
 list.refresh()          // re-scan children after manual DOM changes
 list.sortable           // the underlying Sortable
-list.sortable.list      // the DndList — select(), move(), getSelection()…
+list.sortable.list      // the DndList  select(), move(), getSelection()…
 ```
 
 ## Custom tag

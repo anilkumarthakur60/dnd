@@ -49,7 +49,7 @@
   let handleList = $state<Item[]>([
     { id: nextId(), text: 'Drag me by the grip' },
     { id: nextId(), text: 'Text stays selectable' },
-    { id: nextId(), text: 'Locked — cannot move', locked: true },
+    { id: nextId(), text: 'Locked  cannot move', locked: true },
     { id: nextId(), text: 'Grips beat accidental drags' },
   ])
 
@@ -138,7 +138,7 @@
     <span class="badge">Svelte · use:draggable</span>
     <h1>@anil-labs/dnd</h1>
     <p class="tag">
-      Every feature, one page. Each card is a self-contained example — find the one that matches
+      Every feature, one page. Each card is a self-contained example  find the one that matches
       your use case.
     </p>
     <nav class="toc">
@@ -342,7 +342,7 @@
       </ul>
       <p class="use">
         {selected.length
-          ? `${selected.length} selected — drag any one to move them together.`
+          ? `${selected.length} selected  drag any one to move them together.`
           : 'Ctrl/Cmd-click a few files, then drag any selected one.'}
       </p>
     </div>
@@ -353,7 +353,7 @@
     <div class="section-head">
       <h2><span class="n">06</span> Swap mode (grid)</h2>
       <p class="desc">
-        <code>swap: true</code> exchanges two items instead of inserting — great for 2-D grids.
+        <code>swap: true</code> exchanges two items instead of inserting  great for 2-D grids.
       </p>
       <p class="use"><b>Use it for</b> dashboards, galleries, tile boards.</p>
     </div>
@@ -517,7 +517,7 @@
       </ul>
       <div class="log">
         {#if log.length === 0}
-          <div class="empty">Drag items or press a button — events appear here…</div>
+          <div class="empty">Drag items or press a button  events appear here…</div>
         {:else}
           {#each log as e, i (i)}<div class="row"><span class="k">{e.k}</span> {e.d}</div>{/each}
         {/if}

@@ -4,7 +4,7 @@ labels: [enhancement]
 body:
   - type: markdown
     attributes:
-      value: Thanks for the idea! Please describe the problem first — solutions are easier to weigh with the use case in view.
+      value: Thanks for the idea! Please describe the problem first  solutions are easier to weigh with the use case in view.
 
   - type: textarea
     id: problem

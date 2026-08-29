@@ -27,7 +27,7 @@ const demos = [
     slug: 'vanilla',
     filter: 'example-vanilla',
     label: 'Vanilla JS',
-    desc: 'createSortable() on plain DOM — cross-list groups and keyboard mode, zero dependencies.',
+    desc: 'createSortable() on plain DOM  cross-list groups and keyboard mode, zero dependencies.',
   },
   {
     slug: 'react',
@@ -57,7 +57,7 @@ const demos = [
     slug: 'element',
     filter: 'example-element',
     label: 'Web Component',
-    desc: 'The <dnd-list> custom element — any framework or plain HTML.',
+    desc: 'The <dnd-list> custom element  any framework or plain HTML.',
   },
 ]
 
@@ -89,7 +89,7 @@ const html = `<!doctype html>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@anil-labs/dnd — live demos</title>
+    <title>@anil-labs/dnd  live demos</title>
     <meta name="description" content="Live demos of @anil-labs/dnd: zero-dependency drag & drop with React, Vue, Svelte, Solid and Web Component bindings." />
     <style>
       :root { color-scheme: dark; }
@@ -134,7 +134,7 @@ const html = `<!doctype html>
     <main>
       <div class="hero">
         <h1>@anil-labs/dnd</h1>
-        <p class="tag">Zero-dependency drag &amp; drop — sortable lists, cross-list groups, clone, multi-drag, swap, keyboard a11y and FLIP animation. Pick a demo:</p>
+        <p class="tag">Zero-dependency drag &amp; drop  sortable lists, cross-list groups, clone, multi-drag, swap, keyboard a11y and FLIP animation. Pick a demo:</p>
       </div>
       <div class="grid">${cards}
       </div>

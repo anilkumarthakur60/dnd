@@ -2,7 +2,7 @@
 
 ## Swap mode
 
-By default dragging **inserts** — other items shift out of the way. `swap: true` **exchanges** instead: drop A on C and they trade places while everything else stays put. Ideal for dashboards and image grids.
+By default dragging **inserts**  other items shift out of the way. `swap: true` **exchanges** instead: drop A on C and they trade places while everything else stays put. Ideal for dashboards and image grids.
 
 ```vue
 <Draggable v-model="tiles" swap item-key="id">…</Draggable>
@@ -14,7 +14,7 @@ By default dragging **inserts** — other items shift out of the way. `swap: tru
 
 ## Grids
 
-Nothing special is needed for a wrapping grid — hit-testing uses each item's real rectangle. Lay the container out with CSS grid or flex-wrap:
+Nothing special is needed for a wrapping grid  hit-testing uses each item's real rectangle. Lay the container out with CSS grid or flex-wrap:
 
 ```css
 .tiles {
@@ -28,7 +28,7 @@ For strictly one-dimensional lists you can force the hit-test axis with `directi
 
 ## Axis lock
 
-`axis: 'x'` or `'y'` pins the ghost to one axis — handy for column reordering and sliders:
+`axis: 'x'` or `'y'` pins the ghost to one axis  handy for column reordering and sliders:
 
 ```vue
 <Draggable v-model="columns" axis="x" direction="horizontal" item-key="key">…</Draggable>
@@ -70,7 +70,7 @@ RTL is detected from the container's computed `direction`; horizontal hit-testin
 
 ## Autoscroll
 
-Dragging near the edge of the window — or any scrollable ancestor under the pointer — scrolls it. Tune or disable:
+Dragging near the edge of the window  or any scrollable ancestor under the pointer  scrolls it. Tune or disable:
 
 ```ts
 {

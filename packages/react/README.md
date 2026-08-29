@@ -1,6 +1,6 @@
 # @anil-labs/dnd-react
 
-React bindings for [`@anil-labs/dnd-core`](https://www.npmjs.com/package/@anil-labs/dnd-core) — zero-dependency drag & drop with groups, clone, multi-drag, swap and keyboard a11y.
+React bindings for [`@anil-labs/dnd-core`](https://www.npmjs.com/package/@anil-labs/dnd-core)  zero-dependency drag & drop with groups, clone, multi-drag, swap and keyboard a11y.
 
 ```tsx
 import { useState } from 'react'

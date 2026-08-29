@@ -162,7 +162,7 @@ function HandleDemo() {
   const [list, setList] = createSignal<Item[]>([
     { id: nextId(), text: 'Drag me by the grip' },
     { id: nextId(), text: 'Text stays selectable' },
-    { id: nextId(), text: 'Locked — cannot move', locked: true },
+    { id: nextId(), text: 'Locked  cannot move', locked: true },
     { id: nextId(), text: 'Grips beat accidental drags' },
   ])
   const dnd = createDraggable(list, setList, { handle: '.grip', filter: '.locked', animation: 200 })
@@ -208,7 +208,7 @@ function MultiDemo() {
       </ul>
       <p class="use">
         {dnd.selection().length
-          ? `${dnd.selection().length} selected — drag any one to move them together.`
+          ? `${dnd.selection().length} selected  drag any one to move them together.`
           : 'Ctrl/Cmd-click a few files, then drag any selected one.'}
       </p>
     </>
@@ -442,7 +442,7 @@ function ApiDemo() {
       </ul>
       <div class="log">
         {log().length === 0 ? (
-          <div class="empty">Drag items or press a button — events appear here…</div>
+          <div class="empty">Drag items or press a button  events appear here…</div>
         ) : (
           <For each={log()}>
             {(e) => (
@@ -464,7 +464,7 @@ export default function App() {
         <span class="badge">Solid · createDraggable</span>
         <h1>@anil-labs/dnd</h1>
         <p class="tag">
-          Every feature, one page. Each card is a self-contained example — find the one that matches
+          Every feature, one page. Each card is a self-contained example  find the one that matches
           your use case.
         </p>
         <nav class="toc">
@@ -555,7 +555,7 @@ export default function App() {
         title="Swap mode (grid)"
         desc={
           <>
-            <code>swap: true</code> exchanges two items instead of inserting — great for 2-D grids.
+            <code>swap: true</code> exchanges two items instead of inserting  great for 2-D grids.
           </>
         }
         use={
@@ -642,8 +642,8 @@ export default function App() {
         title="Programmatic API & live events"
         desc={
           <>
-            Drive the list from code — <code>move</code>, <code>insertAt</code>,{' '}
-            <code>removeAt</code> — and watch events fire.
+            Drive the list from code  <code>move</code>, <code>insertAt</code>,{' '}
+            <code>removeAt</code>  and watch events fire.
           </>
         }
         use={

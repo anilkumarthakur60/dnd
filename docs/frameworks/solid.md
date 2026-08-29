@@ -67,8 +67,8 @@ const dnd = createDraggable(items, setItems, () => ({
 | --- | --- |
 | `ref` | Attach to the container element. |
 | `itemProps(index)` | Spread onto each item element. |
-| `selection` | `Accessor<number[]>` — multi-drag selection. |
-| `keyboardIndex` | `Accessor<number \| null>` — item held via keyboard. |
+| `selection` | `Accessor<number[]>`  multi-drag selection. |
+| `keyboardIndex` | `Accessor<number \| null>`  item held via keyboard. |
 | `move` / `insertAt` / `removeAt` | Programmatic list edits (flow through `setItems`). |
 | `select` / `clearSelection` / `getSelection` | Multi-drag selection control. |
 

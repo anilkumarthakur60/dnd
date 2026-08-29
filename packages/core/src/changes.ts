@@ -1,7 +1,7 @@
 import type { ListChange } from './types'
 
 /**
- * Pure helper — return a new array with one {@link ListChange} applied.
+ * Pure helper  return a new array with one {@link ListChange} applied.
  * Framework bindings use this to turn engine changes into immutable state
  * updates.
  */

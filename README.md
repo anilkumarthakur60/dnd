@@ -4,10 +4,10 @@
 [![npm](https://img.shields.io/npm/v/@anil-labs/dnd-core?label=dnd-core)](https://www.npmjs.com/package/@anil-labs/dnd-core)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-Zero-dependency drag & drop — sortable lists, cross-list groups, clone, multi-drag, swap mode, keyboard a11y, FLIP animation and autoscroll. One engine built on Pointer Events, with first-class bindings for **React, Vue 3, Svelte, Solid and Web Components**.
+Zero-dependency drag & drop  sortable lists, cross-list groups, clone, multi-drag, swap mode, keyboard a11y, FLIP animation and autoscroll. One engine built on Pointer Events, with first-class bindings for **React, Vue 3, Svelte, Solid and Web Components**.
 
 - **[Documentation](https://anilkumarthakur60.github.io/dnd/)**
-- **[Live demos](https://anil-labs-dnd.vercel.app)** — one per framework
+- **[Live demos](https://anil-labs-dnd.vercel.app)**  one per framework
 
 ## Packages
 
@@ -18,20 +18,20 @@ Zero-dependency drag & drop — sortable lists, cross-list groups, clone, multi-
 | [`@anil-labs/dnd`](./packages/vue) | `<Draggable>` component (v-model) + `useDraggable()` composable. |
 | [`@anil-labs/dnd-svelte`](./packages/svelte) | The `use:draggable` action. |
 | [`@anil-labs/dnd-solid`](./packages/solid) | The `createDraggable()` primitive. |
-| [`@anil-labs/dnd-element`](./packages/element) | The `<dnd-list>` Web Component — any framework or plain HTML. |
+| [`@anil-labs/dnd-element`](./packages/element) | The `<dnd-list>` Web Component  any framework or plain HTML. |
 
 ## Features
 
-- **No runtime dependencies.** Plain TypeScript on Pointer Events — mouse, touch and pen.
-- **Cross-list groups** — share a `group` to drag between lists; control transfers with `pull`/`put` booleans, allow-lists or functions.
-- **Clone mode** — palette → canvas with `pull: 'clone'` and an optional `clone(item)` transform.
-- **Multi-drag** — Ctrl/Cmd-click to select several items and drag them as a batch (count badge included).
-- **Swap mode** — exchange positions instead of inserting, for grid boards.
-- **Keyboard + ARIA** — Space to grab, arrows to move, Escape to cancel, `aria-live` announcements.
+- **No runtime dependencies.** Plain TypeScript on Pointer Events  mouse, touch and pen.
+- **Cross-list groups**  share a `group` to drag between lists; control transfers with `pull`/`put` booleans, allow-lists or functions.
+- **Clone mode**  palette → canvas with `pull: 'clone'` and an optional `clone(item)` transform.
+- **Multi-drag**  Ctrl/Cmd-click to select several items and drag them as a batch (count badge included).
+- **Swap mode**  exchange positions instead of inserting, for grid boards.
+- **Keyboard + ARIA**  Space to grab, arrows to move, Escape to cancel, `aria-live` announcements.
 - **FLIP animation** via the Web Animations API, honoring `prefers-reduced-motion`.
 - **Handles, filters, touch delay, axis lock, RTL, autoscroll, custom ghosts, revert/remove on spill.**
-- **Your state stays yours** — the engine never mutates your arrays; every change arrives as an event or an immutable update.
-- **Strict TypeScript** — generic over your item type, no `any` anywhere, full `.d.ts` output.
+- **Your state stays yours**  the engine never mutates your arrays; every change arrives as an event or an immutable update.
+- **Strict TypeScript**  generic over your item type, no `any` anywhere, full `.d.ts` output.
 
 ## Quick start
 
@@ -133,7 +133,7 @@ createSortable(document.querySelector('#list'), {
 
 ## Going further
 
-- **[Groups & cloning](https://anilkumarthakur60.github.io/dnd/guide/groups)** — `pull`/`put` rules, one-way lanes, spill behaviour
+- **[Groups & cloning](https://anilkumarthakur60.github.io/dnd/guide/groups)**  `pull`/`put` rules, one-way lanes, spill behaviour
 - **[Multi-drag](https://anilkumarthakur60.github.io/dnd/guide/multi-drag)** and **[keyboard a11y](https://anilkumarthakur60.github.io/dnd/guide/keyboard)**
 - **[Swap, grids & tables](https://anilkumarthakur60.github.io/dnd/guide/swap-and-grids)** and **[nested trees](https://anilkumarthakur60.github.io/dnd/guide/nested)**
 - **[All options](https://anilkumarthakur60.github.io/dnd/reference/options)** · **[Events](https://anilkumarthakur60.github.io/dnd/reference/events)** · **[API](https://anilkumarthakur60.github.io/dnd/reference/api)**

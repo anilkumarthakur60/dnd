@@ -9,7 +9,7 @@ export default defineConfig({
   base: process.env.DOCS_BASE ?? '/',
   title: '@anil-labs/dnd',
   description:
-    'Zero-dependency drag & drop — sortable lists, cross-list groups, clone, multi-drag, swap, keyboard a11y and FLIP animation — for React, Vue, Svelte, Solid and Web Components.',
+    'Zero-dependency drag & drop  sortable lists, cross-list groups, clone, multi-drag, swap, keyboard a11y and FLIP animation  for React, Vue, Svelte, Solid and Web Components.',
   lang: 'en-US',
   cleanUrls: true,
   lastUpdated: true,

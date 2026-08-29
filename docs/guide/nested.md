@@ -32,16 +32,16 @@ const emit = defineEmits<{ 'update:items': [TreeItem[]] }>()
 </template>
 ```
 
-The same recursion works in every binding — each nested container is its own list registered under the shared group.
+The same recursion works in every binding  each nested container is its own list registered under the shared group.
 
 ## What the engine guarantees
 
-- **Cycle guard** — a node can never be dropped into itself or its own subtree.
-- **Deepest list wins** — when lists are visually nested, the innermost one under the pointer receives the drop.
-- **Empty branches** — `emptyInsertThreshold` (plus a little `min-height`/padding on empty containers) makes leaf targets easy to hit.
+- **Cycle guard**  a node can never be dropped into itself or its own subtree.
+- **Deepest list wins**  when lists are visually nested, the innermost one under the pointer receives the drop.
+- **Empty branches**  `emptyInsertThreshold` (plus a little `min-height`/padding on empty containers) makes leaf targets easy to hit.
 
 ## Tips
 
 - Use `handle` on the row label so children's containers don't fight the parent for drags.
 - Keep per-level state updates immutable if your framework expects it (clone the `children` array in `update:items`).
-- Indent with CSS on the nested container, not on items — hit-testing uses item rectangles.
+- Indent with CSS on the nested container, not on items  hit-testing uses item rectangles.

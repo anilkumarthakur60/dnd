@@ -1,7 +1,7 @@
 import { DndList, applyListChange } from '../src'
 import type { DndListOptions, ListChange } from '../src'
 
-/** Minimal PointerEvent stand-in — jsdom lacks a full implementation. */
+/** Minimal PointerEvent stand-in  jsdom lacks a full implementation. */
 export class TestPointerEvent extends MouseEvent {
   readonly pointerId = 1
   readonly pointerType: string
@@ -37,7 +37,7 @@ interface Box {
   height: number
 }
 
-/** Mock an element's layout — jsdom has none. */
+/** Mock an element's layout  jsdom has none. */
 export function mockRect(el: Element, box: () => Box): void {
   Object.defineProperty(el, 'getBoundingClientRect', {
     configurable: true,

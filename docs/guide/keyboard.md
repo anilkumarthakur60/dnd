@@ -20,7 +20,7 @@ With keyboard mode on, items carry `tabindex="0"`, `role="option"`, `aria-posins
 
 ## Announcements
 
-Grabs, moves, drops and cancels are announced through a shared visually-hidden `aria-live` region — one per document, created on demand. Pass `ariaLabel` (attribute `list-label` on `<dnd-list>`) so announcements name the list:
+Grabs, moves, drops and cancels are announced through a shared visually-hidden `aria-live` region  one per document, created on demand. Pass `ariaLabel` (attribute `list-label` on `<dnd-list>`) so announcements name the list:
 
 > "Picked up item 2 of 8 in Task list. Use arrow keys to move, Enter or Space to drop, Escape to cancel."
 

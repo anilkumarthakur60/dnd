@@ -45,7 +45,7 @@ Three rules for the markup:
 
 ## Options
 
-`items` and `onItemsChange` plus everything in the [options reference](/reference/options) — including all event callbacks (`onStart`, `onEnd`, `onAdd`, `onRemove`, `onUpdate`, `onChange`, `onSelectionChange`, `onKeyboardMove`, …).
+`items` and `onItemsChange` plus everything in the [options reference](/reference/options)  including all event callbacks (`onStart`, `onEnd`, `onAdd`, `onRemove`, `onUpdate`, `onChange`, `onSelectionChange`, `onKeyboardMove`, …).
 
 The action's `update` runs whenever the options object changes, so reactive values Just Work:
 

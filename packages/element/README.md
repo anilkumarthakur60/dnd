@@ -1,6 +1,6 @@
 # @anil-labs/dnd-element
 
-`<dnd-list>` Web Component for [`@anil-labs/dnd-core`](https://www.npmjs.com/package/@anil-labs/dnd-core) — zero-dependency drag & drop in any framework or plain HTML.
+`<dnd-list>` Web Component for [`@anil-labs/dnd-core`](https://www.npmjs.com/package/@anil-labs/dnd-core)  zero-dependency drag & drop in any framework or plain HTML.
 
 ```html
 <script type="module">
