@@ -3,6 +3,13 @@ export interface RectSnapshot {
   rect: DOMRect
 }
 
+const running = new WeakMap<Element, Animation>()
+
+/** Whether a FLIP animation is still moving this element. */
+export function isFlipping(el: Element): boolean {
+  return running.has(el)
+}
+
 /** Record the current position of each element (the FLIP "first" step). */
 export function captureRects(elements: HTMLElement[]): RectSnapshot[] {
   return elements.map((el) => ({ el, rect: el.getBoundingClientRect() }))
@@ -24,10 +31,16 @@ export function playFlip(
     const dx = oldRect.left - newRect.left
     const dy = oldRect.top - newRect.top
     if (dx === 0 && dy === 0) continue
-    el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }], {
-      duration: durationMs,
-      easing,
-      fill: 'none',
-    })
+    const animation = el.animate(
+      [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }],
+      { duration: durationMs, easing, fill: 'none' },
+    )
+    running.set(el, animation)
+    const settle = (): void => {
+      // A newer animation on the same element supersedes this one.
+      if (running.get(el) === animation) running.delete(el)
+    }
+    animation.onfinish = settle
+    animation.oncancel = settle
   }
 }
