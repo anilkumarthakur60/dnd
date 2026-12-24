@@ -3,18 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@anil-labs/dnd — zero-dependency drag &amp; drop for every framework</title>
+    <title>@anil-labs/dnd: zero-dependency drag &amp; drop for every framework</title>
     <meta
       name="description"
-      content="Live demos of @anil-labs/dnd: a zero-dependency drag-and-drop engine with sortable lists, cross-list groups, multi-drag, swap grids, keyboard accessibility and FLIP animation — with Vanilla, React, Vue, Svelte, Solid and Web Component bindings."
+      content="Live demos of @anil-labs/dnd: a zero-dependency drag-and-drop engine with sortable lists, cross-list groups, multi-drag, swap grids, keyboard accessibility and FLIP animation, with Vanilla, React, Vue, Svelte, Solid and Web Component bindings."
     />
     <meta name="color-scheme" content="light dark" />
 
     <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content="@anil-labs/dnd — one drag-and-drop engine, every framework"
-    />
+    <meta property="og:title" content="@anil-labs/dnd: one drag-and-drop engine, every framework" />
     <meta
       property="og:description"
       content="Zero-dependency sortable lists, groups, multi-drag, swap grids and keyboard-accessible reordering. One Pointer-Events core, one idiomatic binding per framework."
@@ -63,7 +60,7 @@
             <h1>Drag and drop,<br />done right.</h1>
             <p class="lead">
               A zero-dependency engine for sortable lists, cross-list groups, multi-drag, swap grids
-              and fully keyboard-accessible reordering — built on Pointer Events, with one idiomatic
+              and fully keyboard-accessible reordering, built on Pointer Events, with one idiomatic
               binding per framework.
             </p>
 
@@ -124,7 +121,7 @@
             <h2>Live demos</h2>
             <p>
               Every list below is real and draggable, running the published build. There's no
-              framework on this page — each demo is a direct
+              framework on this page; each demo is a direct
               <code>createSortable()</code> call on plain DOM.
             </p>
           </div>
@@ -137,7 +134,7 @@
               </div>
               <div class="panel-body">
                 <p class="panel-note">
-                  Give lists the same <code>group</code> and items move freely between them — the
+                  Give lists the same <code>group</code> and items move freely between them. The
                   Kanban primitive.
                 </p>
                 <div class="board">
@@ -172,7 +169,7 @@
               </div>
               <div class="panel-body">
                 <p class="panel-note">
-                  <kbd>Ctrl</kbd>/<kbd>⌘</kbd>-click a few rows, then drag any selected one — the
+                  <kbd>Ctrl</kbd>/<kbd>⌘</kbd>-click a few rows, then drag any selected one; the
                   whole batch travels together.
                 </p>
                 <ul class="list" id="multi-list" aria-label="Files">
@@ -193,8 +190,8 @@
               </div>
               <div class="panel-body">
                 <p class="panel-note">
-                  <code>swap: true</code> exchanges two tiles instead of inserting — right for
-                  grids, dashboards and galleries.
+                  <code>swap: true</code> exchanges two tiles instead of inserting, right for grids,
+                  dashboards and galleries.
                 </p>
                 <div class="grid-board" id="swap-grid" aria-label="Tiles"></div>
               </div>
@@ -218,7 +215,7 @@
                     <span class="grip" aria-hidden="true">⠿</span> Text stays selectable
                   </li>
                   <li class="locked">
-                    <span class="lock" aria-hidden="true">🔒</span> Locked — can't move
+                    <span class="lock" aria-hidden="true">🔒</span> Locked: can't move
                   </li>
                   <li class="card">
                     <span class="grip" aria-hidden="true">⠿</span> Grips beat stray drags
@@ -235,7 +232,7 @@
               <div class="panel-body">
                 <p class="panel-note">
                   <kbd>Tab</kbd> to a step, <kbd>Space</kbd> to grab, <kbd>↑</kbd>/<kbd>↓</kbd> to
-                  move, <kbd>Space</kbd> to drop, <kbd>Esc</kbd> to cancel — every move announced to
+                  move, <kbd>Space</kbd> to drop, <kbd>Esc</kbd> to cancel; every move announced to
                   screen readers.
                 </p>
                 <ul class="list" id="kbd-list" aria-label="Recipe steps">
@@ -255,7 +252,7 @@
               </div>
               <div class="panel-body">
                 <p class="panel-note">
-                  <code>removeOnSpill: true</code> deletes an item dropped outside the list —
+                  <code>removeOnSpill: true</code> deletes an item dropped outside the list,
                   drag-off-to-remove, no separate button.
                 </p>
                 <ul class="list" id="spill-list" aria-label="Subscriptions">
@@ -277,8 +274,8 @@
               </div>
               <div class="panel-body">
                 <p class="panel-note">
-                  Reorder from your own code — <code>move</code>, <code>insertAt</code>,
-                  <code>removeAt</code> — and watch every event fire. This panel is what the build's
+                  Reorder from your own code: <code>move</code>, <code>insertAt</code>,
+                  <code>removeAt</code>, and watch every event fire. This panel is what the build's
                   headless guard drives to prove the engine really runs.
                 </p>
                 <div class="toolbar">
@@ -309,8 +306,8 @@
           <div class="section-head">
             <h2>Theming</h2>
             <p>
-              The engine ships structural CSS only. One custom property —
-              <code>--dnd-accent</code> — colours the focus ring, the multi-select outline, the
+              The engine ships structural CSS only. One custom property,
+              <code>--dnd-accent</code>, colours the focus ring, the multi-select outline, the
               keyboard-held marker and the drag-count badge. Set it on any ancestor.
             </p>
           </div>
@@ -319,7 +316,7 @@
             <div class="panel">
               <div class="panel-head">
                 <span class="panel-title">Accent</span>
-                <span class="panel-hint">live — pick one, then drag or Ctrl-click</span>
+                <span class="panel-hint">live: pick one, then drag or Ctrl-click</span>
               </div>
               <div class="panel-body">
                 <div class="swatches" role="group" aria-label="Accent color" id="accent-switch">
@@ -355,8 +352,8 @@
               <div class="panel-body">
                 <pre class="code" id="accent-code"></pre>
                 <p class="panel-note">
-                  That's the whole theming API — no class to add, no stylesheet to fork. The
-                  property inherits, so a wrapper can re-accent a whole region at once.
+                  That's the whole theming API: no class to add, no stylesheet to fork. The property
+                  inherits, so a wrapper can re-accent a whole region at once.
                 </p>
               </div>
             </div>
@@ -371,7 +368,7 @@
             <h2>Keyboard &amp; accessibility</h2>
             <p>
               Drag-and-drop is notoriously mouse-only. This engine makes reordering fully operable
-              from the keyboard, with live-region announcements — try it on the recipe demo above.
+              from the keyboard, with live-region announcements; try it on the recipe demo above.
             </p>
           </div>
 
@@ -438,37 +435,36 @@
               <h3>Zero dependencies</h3>
               <p>
                 The core pulls in nothing. It's ~10 kB gzipped of plain TypeScript over the Pointer
-                Events API — no jQuery, no framework, no polyfills.
+                Events API, no jQuery, no framework, no polyfills.
               </p>
             </div>
             <div class="feature">
               <h3>One engine, real adapters</h3>
               <p>
                 All the behaviour lives in <code>dnd-core</code>. Each adapter is a thin idiomatic
-                binding — <code>&lt;Draggable&gt;</code> with <code>v-model</code> in Vue,
-                controlled items in React, <code>use:draggable</code> in Svelte, a primitive in
-                Solid.
+                binding: <code>&lt;Draggable&gt;</code> with <code>v-model</code> in Vue, controlled
+                items in React, <code>use:draggable</code> in Svelte, a primitive in Solid.
               </p>
             </div>
             <div class="feature">
               <h3>Pointer Events, everywhere</h3>
               <p>
-                One code path for mouse, touch and pen — with a drag threshold, touch delay and
-                autoscroll — so it feels right on a trackpad and a phone alike.
+                One code path for mouse, touch and pen, with a drag threshold, touch delay and
+                autoscroll, so it feels right on a trackpad and a phone alike.
               </p>
             </div>
             <div class="feature">
               <h3>Keyboard-accessible</h3>
               <p>
                 Grab, move, drop and cancel from the keyboard, with <code>aria-grabbed</code>,
-                <code>aria-posinset</code> and live-region announcements built in — not bolted on.
+                <code>aria-posinset</code> and live-region announcements built in, not bolted on.
               </p>
             </div>
             <div class="feature">
               <h3>Groups, clone &amp; swap</h3>
               <p>
                 Cross-list dragging with <code>pull</code>/<code>put</code> rules, clone-on-drag
-                palettes, swap mode for grids, spill-to-delete and nested trees — all in the core.
+                palettes, swap mode for grids, spill-to-delete and nested trees, all in the core.
               </p>
             </div>
             <div class="feature">

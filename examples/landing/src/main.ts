@@ -60,27 +60,27 @@ themeSwitch.addEventListener('click', (event) => {
 
 // ------------------------------------------------------------------- demos
 
-// 1 · Hero — the basic sortable you land on.
+// 1 · Hero: the basic sortable you land on.
 createSortable(el('hero-list'), { animation: 200 })
 
-// 2 · Groups — three lists sharing one group id drag between each other.
+// 2 · Groups: three lists sharing one group id drag between each other.
 for (const id of ['g-backlog', 'g-doing', 'g-done']) {
   createSortable(el(id), { group: 'board', animation: 200, emptyInsertThreshold: 12 })
 }
 
-// 3 · Multi-drag — Ctrl/Cmd-click to select, drag the batch together.
+// 3 · Multi-drag: Ctrl/Cmd-click to select, drag the batch together.
 const multiStatus = el('multi-status')
 createSortable(el('multi-list'), {
   multiDrag: true,
   animation: 200,
   onSelectionChange: ({ indices }: SelectionChangeEvent) => {
     multiStatus.textContent = indices.length
-      ? `${indices.length} selected — drag any one to move them together.`
+      ? `${indices.length} selected. Drag any one to move them together.`
       : 'Ctrl/⌘-click a few files, then drag one.'
   },
 })
 
-// 4 · Swap grid — build the tiles, then swap mode exchanges pairs.
+// 4 · Swap grid: build the tiles, then swap mode exchanges pairs.
 const grid = el('swap-grid')
 const hues = [8, 32, 152, 190, 220, 260, 300, 340]
 hues.forEach((hue, i) => {
@@ -92,14 +92,14 @@ hues.forEach((hue, i) => {
 })
 createSortable(grid, { swap: true, animation: 200 })
 
-// 5 · Handle & filter — grip-only drags, locked rows excluded.
+// 5 · Handle & filter: grip-only drags, locked rows excluded.
 createSortable(el('handle-list'), {
   handle: '.grip',
   draggable: ':not(.locked)',
   animation: 200,
 })
 
-// 6 · Keyboard — grab/move/drop from the keyboard, announced live.
+// 6 · Keyboard: grab/move/drop from the keyboard, announced live.
 const kbdStatus = el('kbd-status')
 createSortable(el('kbd-list'), {
   keyboard: true,
@@ -110,10 +110,10 @@ createSortable(el('kbd-list'), {
   },
 })
 
-// 7 · Spill to delete — drop outside the list to remove.
+// 7 · Spill to delete: drop outside the list to remove.
 createSortable(el('spill-list'), { removeOnSpill: true, animation: 200 })
 
-// --- Accent theming demo — selection + keyboard marker follow --dnd-accent.
+// --- Accent theming demo: selection + keyboard marker follow --dnd-accent.
 createSortable(el('accent-list'), {
   multiDrag: true,
   keyboard: true,
@@ -121,7 +121,7 @@ createSortable(el('accent-list'), {
   ariaLabel: 'Accent palette',
 })
 
-// 8 · Programmatic API & live events — the guard drives this panel headless.
+// 8 · Programmatic API & live events; the guard drives this panel headless.
 const apiList = el('api-list')
 const apiLog = el('api-log')
 let counter = 0
@@ -134,7 +134,7 @@ const logLine = (kind: string, detail: string): void => {
   apiLog.prepend(row)
   while (apiLog.childElementCount > 24) apiLog.lastElementChild?.remove()
 }
-apiLog.innerHTML = '<div class="empty">Drag a row or press a button — events appear here…</div>'
+apiLog.innerHTML = '<div class="empty">Drag a row or press a button. Events appear here…</div>'
 
 const apiSortable = createSortable(apiList, {
   animation: 200,
@@ -216,7 +216,7 @@ const FRAMEWORKS: FrameworkDemo[] = [
   {
     slug: 'vanilla',
     label: 'Vanilla JS',
-    desc: 'createSortable() on plain DOM — every feature, zero dependencies.',
+    desc: 'createSortable() on plain DOM: every feature, zero dependencies.',
   },
   {
     slug: 'react',
@@ -241,7 +241,7 @@ const FRAMEWORKS: FrameworkDemo[] = [
   {
     slug: 'element',
     label: 'Web Component',
-    desc: 'The <dnd-list> custom element — any framework or plain HTML.',
+    desc: 'The <dnd-list> custom element for any framework or plain HTML.',
   },
 ]
 

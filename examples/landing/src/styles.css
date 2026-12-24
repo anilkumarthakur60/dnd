@@ -1,7 +1,7 @@
 /* Page chrome for the dnd landing demo.
  *
  * The engine ships its own structural stylesheet (@anil-labs/dnd-core/
- * styles.css) — cursors, the drag placeholder/ghost, and the accent-coloured
+ * styles.css): cursors, the drag placeholder/ghost, and the accent-coloured
  * focus / selection / keyboard-held outlines. Everything here is the
  * surrounding page: layout, cards, boards, and the light/dark theme.
  *
@@ -26,7 +26,6 @@
 
   --dnd-accent: #6ea8ff;
 
-  --pg-shell: 1120px;
   --pg-radius: 14px;
 
   color-scheme: light;
@@ -106,9 +105,7 @@ a {
 
 .shell {
   width: 100%;
-  max-width: var(--pg-shell);
-  margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(20px, 3vw, 56px);
 }
 
 .muted {
@@ -462,6 +459,17 @@ a {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
+.board {
+  gap: 8px;
+}
+.board .col .list {
+  padding: 5px;
+}
+.board .card {
+  padding-inline: 7px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
 .col h3 {
   margin: 0 0 8px;
   font-size: 12px;
@@ -565,7 +573,7 @@ a {
 
 .demo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 .demo-grid-wide {
@@ -757,6 +765,18 @@ kbd {
 }
 
 /* -------------------------------------------------------------- responsive */
+
+@media (max-width: 1200px) {
+  .demo-grid:not(.demo-grid-wide) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .demo-grid:not(.demo-grid-wide) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 
 @media (max-width: 900px) {
   .hero {

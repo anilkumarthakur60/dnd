@@ -2,7 +2,7 @@
 // Post-build guard for the dnd landing page.
 //
 // A broken landing page fails silently: the markup renders, the headings read
-// correctly, and only the demos — the entire point of the page — come up as
+// correctly, and only the demos, the entire point of the page, come up as
 // dead, undraggable lists. Typechecking cannot catch it either, since every
 // wiring bug worth having (a renamed id, a list never passed to
 // createSortable, a listener bound to the wrong button) is type-correct.
@@ -11,10 +11,10 @@
 // guard does not simulate one. Instead it asserts the two things that DO prove
 // the engine ran headlessly:
 //
-//   1. Every demo list initialized — createSortable() synchronously stamps
+//   1. Every demo list initialized: createSortable() synchronously stamps
 //      `data-dnd-index` and the `.dnd-item` class onto each child, so their
 //      presence means the engine mounted on that list.
-//   2. The programmatic API panel actually reorders — driving the real
+//   2. The programmatic API panel actually reorders: driving the real
 //      list.insertAt / move / removeAt path (no pointer events involved) and
 //      asserting the DOM and event log change.
 //
@@ -75,12 +75,12 @@ for (const key of [
 }
 
 // FLIP calls element.animate(), which jsdom does not implement. A drag never
-// runs here, but the programmatic move() path touches it — stub it to a no-op.
+// runs here, but the programmatic move() path touches it; stub it to a no-op.
 if (typeof dom.window.Element.prototype.animate !== 'function') {
   dom.window.Element.prototype.animate = () => ({ cancel() {}, finish() {} })
 }
 
-// The bundle's top-level code runs on import — that IS the wiring under test.
+// The bundle's top-level code runs on import; that IS the wiring under test.
 await import(pathToFileURL(resolve(outDir, scriptSrc.replace(/^\.?\//, ''))).href)
 
 const doc = dom.window.document
@@ -113,7 +113,7 @@ for (const sel of LISTS) {
   check(initialized(sel) > 0, `${sel}: createSortable never initialized (no data-dnd-index items).`)
 }
 
-// The swap grid tiles are built in JS — if that loop broke, the grid is empty.
+// The swap grid tiles are built in JS; if that loop broke, the grid is empty.
 check($$('#swap-grid > .tile').length === 8, '#swap-grid: expected 8 generated tiles.')
 
 // Keyboard demo must expose the a11y contract, else "keyboard mode" is a lie.
