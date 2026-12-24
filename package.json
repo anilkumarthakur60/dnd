@@ -6,7 +6,7 @@
   "description": "Monorepo for @anil-labs/dnd  zero-dependency drag & drop (sortable lists, groups, multi-drag, keyboard a11y) with React, Vue, Svelte, Solid and Web Component bindings",
   "scripts": {
     "build": "pnpm --filter \"./packages/*\" -r build",
-    "dev": "pnpm --filter \"./packages/*\" -r --parallel dev",
+    "dev": "pnpm --filter @anil-labs/dnd-core build && pnpm --filter \"./packages/*\" -r --parallel dev",
     "test": "pnpm --filter \"./packages/*\" -r test",
     "test:coverage": "pnpm --filter @anil-labs/dnd-core test:coverage",
     "typecheck": "pnpm --filter \"./packages/*\" -r typecheck",
@@ -30,15 +30,15 @@
     "docs:preview": "pnpm --filter docs preview"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.27.10",
+    "@changesets/cli": "^3.2.0",
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.7.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.7.0",
-    "prettier": "^3.9.5",
-    "prettier-plugin-svelte": "^4.1.1",
-    "typescript-eslint": "^8.63.0"
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
+    "typescript-eslint": "^8.77.0"
   },
   "engines": {
     "node": ">=18"
