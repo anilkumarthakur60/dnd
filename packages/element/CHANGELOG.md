@@ -1,5 +1,11 @@
 # @anil-labs/dnd-element
 
+## 0.1.2
+
+### Patch Changes
+
+- b14c836: Rebuild the script-tag bundle with `@anil-labs/dnd-core` 0.1.2, which fixes flickering in swap mode.
+
 ## 0.1.1
 
 ### Patch Changes
