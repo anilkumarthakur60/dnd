@@ -1,6 +1,6 @@
 import type { RegisteredList } from './registry'
 import { listsUnderPoint, resolvePull, resolvePut } from './registry'
-import { captureRects, playFlip } from './flip'
+import { captureRects, isFlipping, playFlip } from './flip'
 import { startAutoScroll, updateAutoScroll, stopAutoScroll } from './autoscroll'
 import type { DndAxis, DndDirection, GhostFactory, PullMode, ScrollConfig } from './types'
 
@@ -249,6 +249,9 @@ function computeTargetIndex(
     for (let i = 0; i < items.length; i++) {
       if (excludeRange && i >= excludeRange.start && i < excludeRange.start + excludeRange.count)
         continue
+      // A displaced item passes under the pointer on its way to its new slot;
+      // counting that as a hover would swap it straight back, over and over.
+      if (isFlipping(items[i])) continue
       const r = items[i].getBoundingClientRect()
       if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
         return { index: indexOf(i), insertAfter: false, swapWith: i }

@@ -70,3 +70,40 @@ describe('createSortable (vanilla DOM)', () => {
     expect(first.getAttribute('aria-setsize')).toBe('3')
   })
 })
+
+describe('swap mode during the FLIP animation', () => {
+  it('ignores a tile that is still animating under the pointer', () => {
+    sortable = createSortable(container, { swap: true, animation: 200 })
+    const [a, b] = Array.from(container.children) as HTMLElement[]
+
+    // While its animation runs, B is still painted over its old slot.
+    let flying = false
+    let finish = (): void => {}
+    b.animate = (): Animation => {
+      flying = true
+      const anim = { onfinish: null as (() => void) | null, oncancel: null }
+      finish = () => {
+        flying = false
+        anim.onfinish?.()
+      }
+      return anim as unknown as Animation
+    }
+    mockRect(b, () => {
+      const i = Array.prototype.indexOf.call(container.children, b)
+      return { left: 0, top: flying ? 40 : i * 40, width: 100, height: 40 }
+    })
+
+    firePointer(a, 'pointerdown', 50, 20)
+    firePointer(document, 'pointermove', 50, 60)
+    expect(texts()).toEqual(['B', 'A', 'C'])
+    firePointer(document, 'pointermove', 50, 61)
+    expect(texts()).toEqual(['B', 'A', 'C'])
+    firePointer(document, 'pointermove', 50, 62)
+    expect(texts()).toEqual(['B', 'A', 'C'])
+
+    // Once it has settled, B is a swap target again.
+    finish()
+    firePointer(document, 'pointermove', 50, 20)
+    expect(texts()).toEqual(['A', 'B', 'C'])
+  })
+})
