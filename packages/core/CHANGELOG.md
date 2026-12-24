@@ -1,5 +1,11 @@
 # @anil-labs/dnd-core
 
+## 0.1.2
+
+### Patch Changes
+
+- 2b71780: Fix flickering in swap mode: an item still animating to its new slot is no longer treated as a swap target.
+
 ## 0.1.1
 
 ### Patch Changes
