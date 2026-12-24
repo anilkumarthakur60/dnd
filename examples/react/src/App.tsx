@@ -460,7 +460,7 @@ function ApiDemo() {
       />
       <div className="log">
         {log.length === 0 ? (
-          <div className="empty">Drag items or press a button  events appear here…</div>
+          <div className="empty">Drag items or press a button events appear here…</div>
         ) : (
           log.map((e, i) => (
             <div className="row" key={i}>
@@ -480,7 +480,7 @@ export default function App() {
         <span className="badge">React · &lt;Draggable&gt; + useDraggable</span>
         <h1>@anil-labs/dnd</h1>
         <p className="tag">
-          Every feature, one page. Each card is a self-contained example  find the one that matches
+          Every feature, one page. Each card is a self-contained example find the one that matches
           your use case.
         </p>
         <nav className="toc">
@@ -575,7 +575,7 @@ export default function App() {
         title="Swap mode (grid)"
         desc={
           <>
-            <code>swap: true</code> exchanges two items instead of inserting  great for 2-D grids.
+            <code>swap: true</code> exchanges two items instead of inserting great for 2-D grids.
           </>
         }
         use={
@@ -662,8 +662,8 @@ export default function App() {
         title="Programmatic API & live events"
         desc={
           <>
-            Drive the list from code  <code>move</code>, <code>insertAt</code>,{' '}
-            <code>removeAt</code>  and watch events fire.
+            Drive the list from code <code>move</code>, <code>insertAt</code>, <code>removeAt</code>{' '}
+            and watch events fire.
           </>
         }
         use={
