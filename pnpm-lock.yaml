@@ -232,6 +232,22 @@ importers:
         specifier: ^8.4.6
         version: 8.4.6(esbuild@0.28.2)(yaml@2.9.1)
 
+  examples/landing:
+    dependencies:
+      '@anil-labs/dnd-core':
+        specifier: workspace:*
+        version: link:../../packages/core
+    devDependencies:
+      jsdom:
+        specifier: ^31.3.0
+        version: 31.3.0
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vite:
+        specifier: ^8.4.6
+        version: 8.4.6(esbuild@0.28.2)(yaml@2.9.1)
+
   examples/react:
     dependencies:
       '@anil-labs/dnd-core':
