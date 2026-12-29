@@ -40,7 +40,7 @@ export function Board() {
 }
 ```
 
-`itemProps(i)` supplies `data-dnd-index`, the `dnd-item`/state classes and, in keyboard mode, the ARIA attributes. Use `<For>` (keyed) rather than `<Index>` so nodes move instead of being recreated.
+`itemProps(i)` supplies `data-dnd-index`, the `dnd-item`/state classes and, in keyboard mode, `tabindex` and the position attributes. The engine sets the [list roles](../guide/keyboard.md#what-the-engine-renders). Use `<For>` (keyed) rather than `<Index>` so nodes move instead of being recreated.
 
 ## Signature
 

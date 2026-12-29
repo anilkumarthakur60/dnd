@@ -1,4 +1,5 @@
 import { DndList } from './list'
+import { undecorate } from './decorate'
 import type { DndListOptions } from './types'
 
 export interface SortableOptions extends DndListOptions<HTMLElement> {
@@ -59,11 +60,8 @@ export function createSortable(el: HTMLElement, options: SortableOptions = {}): 
       item.classList.add('dnd-item')
       if (opts.keyboard) {
         item.tabIndex = 0
-        item.setAttribute('role', 'option')
         item.setAttribute('aria-posinset', String(i + 1))
         item.setAttribute('aria-setsize', String(els.length))
-        if (kbIndex === i) item.setAttribute('aria-grabbed', 'true')
-        else item.removeAttribute('aria-grabbed')
       }
       item.classList.toggle(opts.selectedClass ?? 'dnd-selected', selection.has(i))
       item.classList.toggle('dnd-keyboard-active', kbIndex === i)
@@ -88,6 +86,9 @@ export function createSortable(el: HTMLElement, options: SortableOptions = {}): 
     }
   }
 
+  // Index first, so the list can set roles and handle marks as it is created.
+  reindex()
+
   const list = new DndList<HTMLElement>(el, buildListOptions(), {
     getItems: () => itemEls(),
     apply: (change) => {
@@ -98,6 +99,7 @@ export function createSortable(el: HTMLElement, options: SortableOptions = {}): 
         const rest = itemEls()
         el.insertBefore(node, rest[change.to] ?? null)
       } else if (change.type === 'insert') {
+        undecorate(change.item)
         el.insertBefore(change.item, itemEls()[change.index] ?? null)
       } else {
         itemEls()[change.index]?.remove()
@@ -110,8 +112,6 @@ export function createSortable(el: HTMLElement, options: SortableOptions = {}): 
   // Keep indices fresh when children are added/removed outside the engine.
   const observer = new MutationObserver(() => reindex())
   observer.observe(el, { childList: true })
-
-  reindex()
 
   return {
     el,

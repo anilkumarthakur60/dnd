@@ -401,13 +401,13 @@
         }}
       >
         {#each steps as item, i (item.id)}
+          <!-- Focusable so the row can be picked up from the keyboard. -->
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
           <li
             data-dnd-index={i}
             class="dnd-item"
             class:dnd-keyboard-active={kbActive === i}
             tabindex="0"
-            role="option"
-            aria-selected={kbActive === i}
           >
             <div class="card">{item.text}</div>
           </li>

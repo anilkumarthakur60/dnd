@@ -190,8 +190,6 @@ function DraggableInner<T>(
           itemClassName,
         ),
         tabIndex: keyboard && !disabled ? 0 : undefined,
-        role: keyboard ? 'option' : undefined,
-        'aria-grabbed': keyboard && keyboardActive ? 'true' : undefined,
         'aria-posinset': keyboard ? index + 1 : undefined,
         'aria-setsize': keyboard ? items.length : undefined,
       },
@@ -279,8 +277,6 @@ export function useDraggable<T>(
       keyboardIndex === index && 'dnd-keyboard-active',
     ),
     tabIndex: keyboard && !disabled ? 0 : undefined,
-    role: keyboard ? 'option' : undefined,
-    'aria-grabbed': keyboard && keyboardIndex === index ? 'true' : undefined,
     'aria-posinset': keyboard ? index + 1 : undefined,
     'aria-setsize': keyboard ? items.length : undefined,
   })

@@ -119,7 +119,7 @@ check($$('#swap-grid > .tile').length === 8, '#swap-grid: expected 8 generated t
 // Keyboard demo must expose the a11y contract, else "keyboard mode" is a lie.
 const kbdItem = $('#kbd-list > .card')
 check(kbdItem?.getAttribute('tabindex') === '0', '#kbd-list: items are not keyboard-focusable.')
-check(kbdItem?.getAttribute('role') === 'option', '#kbd-list: items lack role="option".')
+check(kbdItem?.getAttribute('role') === 'listitem', '#kbd-list: items lack role="listitem".')
 check(kbdItem?.hasAttribute('aria-setsize'), '#kbd-list: items lack aria-setsize.')
 
 // ------------------------------------------------------- programmatic API panel

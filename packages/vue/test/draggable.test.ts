@@ -103,7 +103,7 @@ describe('Draggable (Vue)', () => {
     )
     const el = rootEl(wrapper).querySelector('[data-dnd-index="0"]') as HTMLElement
     expect(el.tabIndex).toBe(0)
-    expect(el.getAttribute('role')).toBe('option')
+    expect(el.getAttribute('role')).toBe('listitem')
     expect(el.getAttribute('aria-setsize')).toBe('2')
   })
 

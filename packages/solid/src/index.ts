@@ -104,8 +104,6 @@ export function createDraggable<T>(
       'data-dnd-index': index,
       class: classes.join(' '),
       tabindex: keyboard && !disabled ? 0 : undefined,
-      role: keyboard ? 'option' : undefined,
-      'aria-grabbed': keyboard && keyboardActive ? 'true' : undefined,
       'aria-posinset': keyboard ? index + 1 : undefined,
       'aria-setsize': keyboard ? items().length : undefined,
     }

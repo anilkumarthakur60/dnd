@@ -360,8 +360,6 @@ const DraggableImpl = defineComponent({
               },
             ],
             tabindex: props.keyboard && !props.disabled ? 0 : undefined,
-            role: props.keyboard ? 'option' : undefined,
-            'aria-grabbed': props.keyboard && kbIndex.value === index ? 'true' : undefined,
             'aria-posinset': props.keyboard ? index + 1 : undefined,
             'aria-setsize': props.keyboard ? internal.value.length : undefined,
           },
