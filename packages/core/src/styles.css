@@ -16,6 +16,33 @@
   cursor: grabbing;
 }
 
+/*
+ * With the `handle` option only the handle starts a drag, so the rest of the
+ * row scrolls and selects as usual. The engine sets both attributes. `:where`
+ * keeps these as easy to override as `.dnd-item`.
+ */
+:where([data-dnd-handles]) > .dnd-item {
+  cursor: auto;
+  touch-action: auto;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+
+:where([data-dnd-handles]) > .dnd-item:active {
+  cursor: auto;
+}
+
+[data-dnd-handle] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-dnd-handle]:active {
+  cursor: grabbing;
+}
+
 .dnd-item:focus-visible {
   outline: 2px solid var(--dnd-accent, #6ea8ff);
   outline-offset: 2px;

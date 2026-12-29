@@ -3,6 +3,7 @@ import type { RegisteredList } from './registry'
 import { beginDrag, isDragging } from './drag'
 import type { SourceItem } from './drag'
 import { announce } from './live-region'
+import { ListDecorator } from './decorate'
 import type {
   DndAxis,
   DndDirection,
@@ -109,6 +110,7 @@ export class DndList<T = unknown> {
   private kbOrigin: number | null = null
   private pendingDelay: { timer: number; cleanup: () => void } | null = null
   private chosenEl: HTMLElement | null = null
+  private readonly decorator: ListDecorator
 
   constructor(el: HTMLElement, options: DndListOptions<T>, adapter: ListAdapter<T>) {
     this.el = el
@@ -130,6 +132,8 @@ export class DndList<T = unknown> {
     el.addEventListener('pointerdown', this.onPointerDown)
     el.addEventListener('click', this.onClick)
     el.addEventListener('keydown', this.onKeyDown)
+    this.decorator = new ListDecorator(el)
+    this.decorator.update(this.opts)
   }
 
   /**
@@ -139,6 +143,7 @@ export class DndList<T = unknown> {
   setOptions(options: DndListOptions<T>): void {
     this.opts = withDefaults(options)
     this.entry.group = this.resolveGroup()
+    this.decorator.update(this.opts)
   }
 
   private resolveGroup(): ReturnType<typeof normalizeGroup> {
@@ -149,6 +154,7 @@ export class DndList<T = unknown> {
   /** Unregister from the shared drag registry and remove all listeners. */
   destroy(): void {
     this.pendingDelay?.cleanup()
+    this.decorator.destroy()
     this.el.removeEventListener('pointerdown', this.onPointerDown)
     this.el.removeEventListener('click', this.onClick)
     this.el.removeEventListener('keydown', this.onKeyDown)
