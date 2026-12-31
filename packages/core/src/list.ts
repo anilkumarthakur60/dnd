@@ -3,6 +3,7 @@ import type { RegisteredList } from './registry'
 import { beginDrag, isDragging } from './drag'
 import type { SourceItem } from './drag'
 import { announce } from './live-region'
+import { ListDecorator } from './decorate'
 import type {
   DndAxis,
   DndDirection,
@@ -85,6 +86,27 @@ interface FoundItem {
 
 let listUid = 0
 
+/** Controls that act on Space or Enter themselves. */
+const CONTROLS = [
+  'a[href]',
+  'button',
+  'input',
+  'select',
+  'textarea',
+  'summary',
+  'audio[controls]',
+  'video[controls]',
+  '[contenteditable]:not([contenteditable="false"])',
+  '[role="button"]',
+  '[role="link"]',
+  '[role="checkbox"]',
+  '[role="switch"]',
+  '[role="menuitem"]',
+  '[role="tab"]',
+  '[role="textbox"]',
+  '[role="combobox"]',
+].join(', ')
+
 /**
  * The framework-agnostic list controller. Attach it to a container element
  * whose draggable children carry `data-dnd-index`, give it a
@@ -109,6 +131,7 @@ export class DndList<T = unknown> {
   private kbOrigin: number | null = null
   private pendingDelay: { timer: number; cleanup: () => void } | null = null
   private chosenEl: HTMLElement | null = null
+  private readonly decorator: ListDecorator
 
   constructor(el: HTMLElement, options: DndListOptions<T>, adapter: ListAdapter<T>) {
     this.el = el
@@ -130,6 +153,8 @@ export class DndList<T = unknown> {
     el.addEventListener('pointerdown', this.onPointerDown)
     el.addEventListener('click', this.onClick)
     el.addEventListener('keydown', this.onKeyDown)
+    this.decorator = new ListDecorator(el)
+    this.decorator.update(this.opts)
   }
 
   /**
@@ -139,6 +164,7 @@ export class DndList<T = unknown> {
   setOptions(options: DndListOptions<T>): void {
     this.opts = withDefaults(options)
     this.entry.group = this.resolveGroup()
+    this.decorator.update(this.opts)
   }
 
   private resolveGroup(): ReturnType<typeof normalizeGroup> {
@@ -149,6 +175,7 @@ export class DndList<T = unknown> {
   /** Unregister from the shared drag registry and remove all listeners. */
   destroy(): void {
     this.pendingDelay?.cleanup()
+    this.decorator.destroy()
     this.el.removeEventListener('pointerdown', this.onPointerDown)
     this.el.removeEventListener('click', this.onClick)
     this.el.removeEventListener('keydown', this.onKeyDown)
@@ -273,6 +300,15 @@ export class DndList<T = unknown> {
     if (!(target instanceof Element)) return false
     const handleEl = target.closest(this.opts.handle)
     return !!handleEl && itemEl.contains(handleEl)
+  }
+
+  /** Whether `target` is a control inside a row, other than the drag handle. */
+  private isRowControl(target: EventTarget | null, itemEl: HTMLElement): boolean {
+    if (!(target instanceof Element)) return false
+    const control = target.closest(CONTROLS)
+    if (!control || control === itemEl || !itemEl.contains(control)) return false
+    const { handle } = this.opts
+    return !handle || !(control.matches(handle) || control.querySelector(handle))
   }
 
   private matchesFilter(target: EventTarget | null): boolean {
@@ -477,6 +513,8 @@ export class DndList<T = unknown> {
     if (!this.opts.keyboard || this.opts.disabled) return
     const found = this.findItem(e.target)
     if (!found) return
+    // The control keeps its keys. Escape still cancels a move in progress.
+    if (e.key !== 'Escape' && this.isRowControl(e.target, found.el)) return
     const index = found.index
     const items = this.adapter.getItems()
     const len = items.length

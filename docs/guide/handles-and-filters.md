@@ -17,6 +17,10 @@ Restrict drag starts to a grip inside each item with a CSS selector:
 
 Handles are the recommended pattern for lists containing text (it stays selectable) and for long lists on mobile (users can still scroll by touching outside the grip).
 
+With `handle` set, the engine adds `data-dnd-handles` to the container and `data-dnd-handle` to every element in a row that matches the selector, including ones added later. The [stylesheet](./styling.md#the-stylesheet) uses them so that only the handle shows the grab cursor and blocks touch scrolling and text selection.
+
+The marks are refreshed when something inside the container changes. A selector that depends on state outside it (such as `.editing .grip`, where `.editing` is on an ancestor) or on a pseudo-class (such as `:checked`) is not tracked, so prefer a plain class or attribute on the handle.
+
 ## Filters
 
 Block drags that start on interactive children:

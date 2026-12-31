@@ -66,7 +66,7 @@ describe('createSortable (vanilla DOM)', () => {
     sortable = createSortable(container, { animation: 0, keyboard: true })
     const first = container.children[0] as HTMLElement
     expect(first.tabIndex).toBe(0)
-    expect(first.getAttribute('role')).toBe('option')
+    expect(first.getAttribute('role')).toBe('listitem')
     expect(first.getAttribute('aria-setsize')).toBe('3')
   })
 })

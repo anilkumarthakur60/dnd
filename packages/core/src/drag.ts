@@ -293,7 +293,13 @@ function afterRenderAll(lists: RegisteredList[], fn: () => void): void {
   for (const list of unique) list.afterRender(done)
 }
 
-/** Snapshot layout, apply `mutate`, then FLIP-animate once the DOM re-rendered. */
+/**
+ * Snapshot layout, apply `mutate`, then FLIP-animate once the DOM re-rendered.
+ *
+ * `mutate` must also update `active.currentList` / `currentStartIndex` when the
+ * block moves: with a synchronous `afterRender` the placeholder is refreshed
+ * before this function returns.
+ */
 function flipAround(lists: RegisteredList[], mutate: () => void): void {
   if (!active) {
     mutate()
@@ -444,10 +450,10 @@ function onPointerMove(e: PointerEvent): void {
       flipAround([fromList], () => {
         if (fromList === active!.source) removeFromSource()
         else batchRemove(fromList, startIdx, count)
+        active!.folded = true
+        active!.currentList = null
+        active!.currentStartIndex = -1
       })
-      active.folded = true
-      active.currentList = null
-      active.currentStartIndex = -1
     }
     return
   }
@@ -469,8 +475,8 @@ function onPointerMove(e: PointerEvent): void {
           list.applyChange({ type: 'move', from, to })
           const occupantNow = from < to ? to - 1 : to + 1
           list.applyChange({ type: 'move', from: occupantNow, to: from })
+          active!.currentStartIndex = to
         })
-        active.currentStartIndex = to
         active.onMove({ pointerEvent: e, toList: candidate, toIndex: to, willInsertAfter: false })
       }
       return
@@ -488,8 +494,8 @@ function onPointerMove(e: PointerEvent): void {
           batchRemove(list, fromStart, count)
           batchInsert(list, hit.index, items)
         }
+        active!.currentStartIndex = hit.index
       })
-      active.currentStartIndex = hit.index
       active.onMove({
         pointerEvent: e,
         toList: candidate,
@@ -511,10 +517,10 @@ function onPointerMove(e: PointerEvent): void {
     flipAround(flips, () => {
       if (previous) batchRemove(previous, previousStart, count)
       batchInsert(candidate, index, items)
+      active!.currentList = candidate
+      active!.currentStartIndex = index
+      active!.isClone = false
     })
-    active.currentList = candidate
-    active.currentStartIndex = index
-    active.isClone = false
     active.onMove({
       pointerEvent: e,
       toList: candidate,
@@ -545,12 +551,12 @@ function onPointerMove(e: PointerEvent): void {
     if (removeFromPrevious && previous) batchRemove(previous, previousStart, count)
     if (!isClone && previous === src) removeFromSource()
     batchInsert(candidate, hit.index, itemsForTarget)
+    active!.currentList = candidate
+    active!.currentStartIndex = hit.index
+    active!.isClone = isClone
+    active!.folded = true
   })
 
-  active.currentList = candidate
-  active.currentStartIndex = hit.index
-  active.isClone = isClone
-  active.folded = true
   active.onMove({
     pointerEvent: e,
     toList: candidate,

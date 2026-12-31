@@ -16,7 +16,22 @@ Enable `keyboard: true` and every item becomes focusable and reorderable without
 
 ## What the engine renders
 
-With keyboard mode on, items carry `tabindex="0"`, `role="option"`, `aria-posinset`, `aria-setsize`, and `aria-grabbed` while held. The held item also gets the `dnd-keyboard-active` class (a dashed outline by default).
+With keyboard mode on, items carry `tabindex="0"`, `aria-posinset` and `aria-setsize`. The held item also gets the `dnd-keyboard-active` class (a dashed outline by default). Being held is conveyed by the announcements below, not by `aria-grabbed`, which is deprecated.
+
+With `keyboard` or `ariaLabel` set, the engine gives the container `role="list"` and each item `role="listitem"`, and puts `ariaLabel` on the container as its `aria-label`. This also applies to containers you render yourself (`useDraggable`, `createDraggable`, the Svelte action).
+
+- A list is used rather than a `listbox` because an `option` may not contain buttons or links: screen readers can hide them.
+- A `role` or `aria-label` you set yourself is left alone. If you declare `role="listbox"`, items get `role="option"`.
+- Tables (`tbody`, `tr` and so on) keep their native roles.
+- Content inside the container that isn't an item, such as a `header` or `footer` slot, sits inside the list.
+
+## Controls inside an item
+
+Space and Enter on a button, link or form field inside an item go to that control and don't pick the item up. <kbd>Esc</kbd> still cancels a move in progress. The exception is a control that is the drag [`handle`](./handles-and-filters.md), or contains it: that one picks the item up.
+
+## Screen reader browse mode
+
+A list item is not a widget, so a screen reader in browse mode may keep the arrow keys to itself. Switch it to focus (forms) mode to move items.
 
 ## Announcements
 
